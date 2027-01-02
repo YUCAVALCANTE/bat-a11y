@@ -1,11 +1,33 @@
-# Acessibilidade · site da ementa do Bat.a11y
+# Acessibilidade · Bat.a11y
 
-Meta: WCAG 2.2 nível AA.
+Meta: WCAG 2.2 nível AA no jogo, na ementa, nas aulas e na página 404. Este documento conta o que foi conferido e o que falta. **Não é uma declaração de conformidade**, e nenhuma pessoa com deficiência testou o jogo até agora.
 
-- Teste automático (`testes/acessibilidade.mjs`, roda no CI): axe-core com as regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas, em português e inglês, no computador (1280 px), no celular (390 px) e em 320 px, com e sem animação, e com todos os mundos da ementa abertos. Também confere rolagem lateral e alvos de toque de pelo menos 24 px.
-- Todo o conteúdo está no HTML antes do JavaScript; o script só troca o idioma, anima o painel e filtra a ementa.
-- Botão de pausar animações no topo (fica guardado no navegador) e respeito a "reduzir movimento" do sistema.
-- Ementa em `<details>`/`<summary>`: abre com teclado e leitor de tela sem script.
-- O mascote tem descrição em texto; a arte decorativa fica escondida dos leitores de tela.
-- Nenhuma informação depende só de cor: status e alertas têm texto.
-- Testes com pessoas e tecnologias assistivas ainda são necessários antes de declarar conformidade total.
+## Conferido em 02/01/2027
+
+- **Teste automático** (`testes/acessibilidade.mjs`, em todo pull request): axe-core com as regras WCAG 2.0 a 2.2, A e AA, mais boas práticas, em computador (1280 × 900), iPhone 13 emulado e 320 px, em português (com movimento reduzido) e inglês. Passa por início, mundo, caderno, selos, oficina livre, leitores de tela, fontes, certificado, revisão, projeto e cada tipo de pergunta, antes de responder, com aviso, com acerto, nas quatro passagens e na rota sem código. Resultado: zero problemas.
+- O mesmo teste reprova rolagem lateral e alvo de toque menor que 24 × 24 px.
+- **Passagem de leitura** (`testes/leitura.mjs`): papel, nome e o que fica escondido, comparados com a árvore de acessibilidade do Chromium em todas as páginas do jogo.
+- **Jogo inteiro** (`testes/jogo.mjs`): as 36 missões, o projeto, a oficina livre e a falha de rede com "Tentar de novo".
+
+Duas coisas têm barreira de propósito, porque são o exercício: as páginas dentro da prévia e a amostra do exercício de contraste. A amostra fica escondida do leitor de tela, e o número da razão está escrito ao lado.
+
+## O que o jogo faz
+
+- Tudo funciona por teclado; nada exige arrastar. A ordem se muda com botões Subir e Descer.
+- Toda página de exercício tem "A tela em palavras", com o que se vê nela, para quem não enxerga a prévia.
+- Contraste se acerta pelo número, sem precisar perceber a diferença entre as cores.
+- O editor de HTML e CSS é um campo de texto comum: Tab sai do campo, e o recuo tem botão próprio.
+- Quem não escreve código resolve os mesmos exercícios escolhendo as mudanças.
+- Acerto, erro e meta cumprida têm símbolo e texto, além da cor.
+- Texto maior, mais contraste, animações e sons nos ajustes. "Reduzir movimento" do sistema é respeitado.
+- Sem tempo, ranking ou perda por ficar dias sem jogar.
+- As aulas funcionam sem JavaScript.
+
+## Falta
+
+- Testar com pessoas com deficiência.
+- Testar com leitores de tela de verdade (NVDA, JAWS, VoiceOver e TalkBack).
+- Testar em celulares reais, com zoom de 200%, e com comando de voz.
+- Versão em Libras. O jogo explica quando ela é necessária e por que precisa ser feita com pessoas surdas, mas ainda não tem nenhum vídeo em Libras.
+
+Encontrou uma barreira? Abra uma issue contando o aparelho, o navegador, a tecnologia assistiva e a tela.

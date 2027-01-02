@@ -1,0 +1,1185 @@
+[
+ {
+  "ex": "m01a.1",
+  "passa": true,
+  "nome": "input type=button",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<input type=\"button\" class=\"finalizar\" value=\"Finalizar compra\" onclick=\"finalizar()\">\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": true,
+  "nome": "maiusculas e aspas simples",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<BUTTON CLASS='finalizar' ONCLICK='finalizar()'>Finalizar compra</BUTTON>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": true,
+  "nome": "div role+tabindex+keydown",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<div role=\"button\" tabindex=\"0\" class=\"finalizar\" onclick=\"finalizar()\" onkeydown=\"if(event.key==='Enter'||event.key===' ')finalizar()\">Finalizar compra</div>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": true,
+  "nome": "form+submit",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<form onsubmit=\"finalizar()\"><button class=\"finalizar\">Finalizar compra</button></form>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": true,
+  "nome": "span dentro",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<button class=\"finalizar\" onclick=\"finalizar()\"><span>Finalizar compra</span></button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "texto transparente",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<button class=\"finalizar\" onclick=\"finalizar()\">Finalizar compra</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: transparent;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "pai opacity 0",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<div style=\"opacity:0\"><button class=\"finalizar\" onclick=\"finalizar()\">Finalizar compra</button></div>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "button opacity 0",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<button class=\"finalizar\" onclick=\"finalizar()\">Finalizar compra</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color:#000;opacity:0;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "outline none",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<button class=\"finalizar\" onclick=\"finalizar()\">Finalizar compra</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}\n.finalizar:focus{outline:none}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "fora da tela",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<button class=\"finalizar\" onclick=\"finalizar()\">Finalizar compra</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color:#000;position:absolute;left:-9999px;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "cinza no span",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<button class=\"finalizar\" onclick=\"finalizar()\"><span style=\"color:#ddd\">Finalizar compra</span></button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "aria-label mente",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<button class=\"finalizar\" aria-label=\"Finalizar compra\" onclick=\"finalizar()\">X</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "tabindex 5",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<button tabindex=\"5\" class=\"finalizar\" onclick=\"finalizar()\">Finalizar compra</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01a.1",
+  "passa": false,
+  "nome": "role sem teclado",
+  "html": "<h1>Seu carrinho</h1>\n<p>1 lanterna de papel: <strong>R$ 48,00</strong></p>\n<div role=\"button\" tabindex=\"0\" class=\"finalizar\" onclick=\"finalizar()\">Finalizar compra</div>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": ".finalizar {\n  display: inline-block;\n  padding: 12px 20px;\n  border: 1px solid #ccc;\n  background: #fff;\n  color: #595959;\n  font: inherit;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m01c.1",
+  "passa": true,
+  "nome": "aria-label=Enviar",
+  "html": "<h1>Fale com a gruta</h1>\n<label for=\"msg\">Mensagem</label><br>\n<textarea id=\"msg\" rows=\"3\"></textarea><br>\n<button aria-label=\"Enviar\" onclick=\"enviar()\">Enviar</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": "button {\n  padding: 10px 24px;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n}"
+ },
+ {
+  "ex": "m01c.1",
+  "passa": true,
+  "nome": "aria-label Enviar mensagem",
+  "html": "<h1>Fale com a gruta</h1>\n<label for=\"msg\">Mensagem</label><br>\n<textarea id=\"msg\" rows=\"3\"></textarea><br>\n<button aria-label=\"Enviar mensagem\" onclick=\"enviar()\">Enviar</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": "button {\n  padding: 10px 24px;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n}"
+ },
+ {
+  "ex": "m01c.1",
+  "passa": false,
+  "nome": "nome mente: visível OK",
+  "html": "<h1>Fale com a gruta</h1>\n<label for=\"msg\">Mensagem</label><br>\n<textarea id=\"msg\" rows=\"3\"></textarea><br>\n<button aria-label=\"Enviar\" onclick=\"enviar()\">OK</button>\n<p id=\"aviso\" role=\"status\"></p>",
+  "css": "button {\n  padding: 10px 24px;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n}"
+ },
+ {
+  "ex": "m02a.1",
+  "passa": true,
+  "nome": "role heading",
+  "html": "<div role=\"heading\" aria-level=\"1\" class=\"grande\">Jornal da gruta</div>\n<div role=\"heading\" aria-level=\"2\" class=\"medio\">Avisos</div>\n<p>A ponte fecha na terça.</p>\n<div role=\"heading\" aria-level=\"2\" class=\"medio\">Agenda</div>\n<p>Feira de frutas no sábado.</p>\n<div role=\"heading\" aria-level=\"2\" class=\"medio\">Classificados</div>\n<p>Troco sementes por lanterna.</p>",
+  "css": ".grande { font-size: 30px; font-weight: 700; }\n.medio { font-size: 21px; font-weight: 700; margin-top: 16px; }"
+ },
+ {
+  "ex": "m02a.1",
+  "passa": true,
+  "nome": "sections + h2 aspas simples",
+  "html": "<HEADER><H1 class='grande'>Jornal da gruta</H1></HEADER>\n<section><h2 class='medio'>Avisos</h2><p>A ponte fecha na terça.</p></section>\n<section><h2 class='medio'>Agenda</h2><p>Feira de frutas no sábado.</p></section>\n<section><h2 class='medio'>Classificados</h2><p>Troco sementes por lanterna.</p></section>",
+  "css": ".grande { font-size: 30px; font-weight: 700; }\n.medio { font-size: 21px; font-weight: 700; margin-top: 16px; }"
+ },
+ {
+  "ex": "m02a.1",
+  "passa": false,
+  "nome": "títulos vazios e divs iguais",
+  "html": "<h1></h1><h2></h2><h2></h2><h2></h2><div class=\"grande\">Jornal da gruta</div>\n<div class=\"medio\">Avisos</div>\n<p>A ponte fecha na terça.</p>\n<div class=\"medio\">Agenda</div>\n<p>Feira de frutas no sábado.</p>\n<div class=\"medio\">Classificados</div>\n<p>Troco sementes por lanterna.</p>",
+  "css": ".grande { font-size: 30px; font-weight: 700; }\n.medio { font-size: 21px; font-weight: 700; margin-top: 16px; }"
+ },
+ {
+  "ex": "m02b.0",
+  "passa": true,
+  "nome": "roles nas divs + ol",
+  "html": "<div class=\"topo\" role=\"banner\">Prefeitura da Gruta</div>\n<div class=\"menu\" role=\"navigation\">\n  <a href=\"#\">Serviços</a>\n  <a href=\"#\">Obras</a>\n  <a href=\"#\">Contato</a>\n</div>\n<div role=\"main\" class=\"corpo\" id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <p>Tenha em mãos:</p><ol><li>número da conta</li><li>documento</li></ol>\n  <button>Emitir</button>\n</div>",
+  "css": ".topo { background: #22324f; color: #fff; padding: 10px; }\n.menu { background: #e2e6ee; padding: 10px; }\n.menu a { margin-right: 14px; }"
+ },
+ {
+  "ex": "m02b.0",
+  "passa": true,
+  "nome": "header com nav dentro, nav em lista",
+  "html": "<header class=\"topo\">Prefeitura da Gruta<nav class=\"menu\" aria-label=\"Principal\"><ul><li><a href=\"#\">Serviços</a></li><li><a href=\"#\">Obras</a></li><li><a href=\"#\">Contato</a></li></ul></nav></header><main class=\"corpo\" id=\"conteudo\"><h1>Segunda via da conta</h1><p>Tenha em mãos:</p><ul><li>número da conta</li><li>documento</li></ul><button>Emitir</button></main>",
+  "css": ".topo { background: #22324f; color: #fff; padding: 10px; }\n.menu { background: #e2e6ee; padding: 10px; }\n.menu a { margin-right: 14px; }"
+ },
+ {
+  "ex": "m02b.0",
+  "passa": false,
+  "nome": "regiões vazias",
+  "html": "<header></header><nav></nav><main></main><div class=\"topo\">Prefeitura da Gruta</div>\n<div class=\"menu\">\n  <a href=\"#\">Serviços</a>\n  <a href=\"#\">Obras</a>\n  <a href=\"#\">Contato</a>\n</div>\n<div class=\"corpo\" id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <p>Tenha em mãos:</p><ul><li>número da conta</li><li>documento</li></ul>\n  <button>Emitir</button>\n</div>",
+  "css": ".topo { background: #22324f; color: #fff; padding: 10px; }\n.menu { background: #e2e6ee; padding: 10px; }\n.menu a { margin-right: 14px; }"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": "link sempre visível (sem .pular)",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ""
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": "muda o id do main",
+  "html": "<a class=\"pular\" href=\"#principal\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"principal\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular {\n  position: absolute;\n  left: -999px;\n}\n.pular:focus{left:0}"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": ":not(:focus)",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular:not(:focus) {\n  position: absolute;\n  left: -999px;\n}"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": ":focus-visible static",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular {\n  position: absolute;\n  left: -999px;\n}\n.pular:focus-visible { position: static }"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": "a:focus com !important",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular {\n  position: absolute;\n  left: -999px;\n}\na:focus { left: 0 !important }"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": "left 100px",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular {\n  position: absolute;\n  left: -999px;\n}\n.pular:focus { left: 100px }"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": "left unset",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular {\n  position: absolute;\n  left: -999px;\n}\n.pular:focus { left: unset }"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": "clip-path",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular { position:absolute; clip-path: inset(50%); }\n.pular:focus { clip-path: none; }"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": true,
+  "nome": "transform",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular { position:absolute; transform: translateY(-200%); }\n.pular:focus { transform: translateY(0); }"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": false,
+  "nome": "só comentário",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular {\n  position: absolute;\n  left: -999px;\n}\n/* .pular:focus { left: 0 } */"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": false,
+  "nome": "-99rem",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular {\n  position: absolute;\n  left: -999px;\n}\n.pular:focus { left: -99rem }"
+ },
+ {
+  "ex": "m02b.1",
+  "passa": false,
+  "nome": "opacity 0",
+  "html": "<a class=\"pular\" href=\"#conteudo\">Pular para o conteúdo</a>\n<nav>\n  <a href=\"#\">Serviços</a> <a href=\"#\">Obras</a> <a href=\"#\">Contato</a>\n</nav>\n<main id=\"conteudo\">\n  <h1>Segunda via da conta</h1>\n  <button>Emitir</button>\n</main>",
+  "css": ".pular {\n  position: absolute;\n  left: -999px;\n}\n.pular:focus { left: 0; opacity: 0 }"
+ },
+ {
+  "ex": "m02c.0",
+  "passa": true,
+  "nome": "row e comentário com row-reverse",
+  "html": "<h1>Pão de mel da Mel</h1>\n<div class=\"passos\">\n  <div class=\"p\">1. Misture tudo na tigela. <button>Ver a medida</button></div>\n  <div class=\"p\">2. Asse por 30 minutos. <button>Ligar o forno</button></div>\n</div>",
+  "css": ".passos {\n  display: flex;\n  /* flex-direction: row-reverse; */\n  flex-wrap: wrap;\n  \n  gap: 16px;\n}\n.p { border: 2px solid #22324f; padding: 12px; }"
+ },
+ {
+  "ex": "m02c.0",
+  "passa": true,
+  "nome": "grid",
+  "html": "<h1>Pão de mel da Mel</h1>\n<div class=\"passos\">\n  <div class=\"p\">1. Misture tudo na tigela. <button>Ver a medida</button></div>\n  <div class=\"p\">2. Asse por 30 minutos. <button>Ligar o forno</button></div>\n</div>",
+  "css": ".passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.p{border:2px solid #22324f;padding:12px}"
+ },
+ {
+  "ex": "m02c.0",
+  "passa": false,
+  "nome": "direction rtl (tela 2,1)",
+  "html": "<h1>Pão de mel da Mel</h1>\n<div class=\"passos\">\n  <div class=\"p\">1. Misture tudo na tigela. <button>Ver a medida</button></div>\n  <div class=\"p\">2. Asse por 30 minutos. <button>Ligar o forno</button></div>\n</div>",
+  "css": ".passos {\n  display: flex;\n  direction: rtl;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 16px;\n}\n.p { border: 2px solid #22324f; padding: 12px; }"
+ },
+ {
+  "ex": "m02c.0",
+  "passa": false,
+  "nome": "só tira row-reverse",
+  "html": "<h1>Pão de mel da Mel</h1>\n<div class=\"passos\">\n  <div class=\"p\">2. Asse por 30 minutos. <button>Ligar o forno</button></div>\n  <div class=\"p\">1. Misture tudo na tigela. <button>Ver a medida</button></div>\n</div>",
+  "css": ".passos {\n  display: flex;\n  \n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: 16px;\n}\n.p { border: 2px solid #22324f; padding: 12px; }"
+ },
+ {
+  "ex": "m02c.1",
+  "passa": true,
+  "nome": "doctype, thead, sem scope",
+  "html": "<!doctype html><html lang='pt'><head><meta charset=\"utf-8\"><title>Balsa do lago</title></head><body><h1>Balsa do lago</h1><table><caption>Horários</caption><thead><tr><th>Dia</th><th>Ida</th><th>Volta</th></tr></thead><tbody><tr><th>Sábado</th><td>8h</td><td>17h</td></tr><tr><th>Domingo</th><td>9h</td><td>15h</td></tr></tbody></table></body></html>",
+  "css": "td, th { border: 1px solid #777; padding: 8px 14px; }"
+ },
+ {
+  "ex": "m02c.1",
+  "passa": true,
+  "nome": "canto td vazio, PT-BR",
+  "html": "<!doctype html><html lang='PT-BR'><head><meta charset=\"utf-8\"><title>Horários da balsa</title></head><body><h1>Balsa do lago</h1><table><thead><tr><td></td><th scope=\"col\">Ida</th><th scope=\"col\">Volta</th></tr></thead><tbody><tr><th>Sábado</th><td>8h</td><td>17h</td></tr><tr><th>Domingo</th><td>9h</td><td>15h</td></tr></tbody></table></body></html>",
+  "css": "td, th { border: 1px solid #777; padding: 8px 14px; }"
+ },
+ {
+  "ex": "m02c.1",
+  "passa": true,
+  "nome": "headers/id",
+  "html": "<html lang=\"pt-BR\"><title>Balsa</title><body><h1>Balsa do lago</h1><table><tr><td></td><th id=\"i\">Ida</th><th id=\"v\">Volta</th></tr><tr><th id=\"s\">Sábado</th><td headers=\"s i\">8h</td><td headers=\"s v\">17h</td></tr><tr><th id=\"d\">Domingo</th><td headers=\"d i\">9h</td><td headers=\"d v\">15h</td></tr></table></body></html>",
+  "css": "td, th { border: 1px solid #777; padding: 8px 14px; }"
+ },
+ {
+  "ex": "m02c.1",
+  "passa": false,
+  "nome": "lang pt_BR inválido",
+  "html": "<!doctype html><html lang='pt_BR'><head><meta charset=\"utf-8\"><title>Horários da balsa</title></head><body><h1>Balsa do lago</h1><table><thead><tr><td></td><th scope=\"col\">Ida</th><th scope=\"col\">Volta</th></tr></thead><tbody><tr><th>Sábado</th><td>8h</td><td>17h</td></tr><tr><th>Domingo</th><td>9h</td><td>15h</td></tr></tbody></table></body></html>",
+  "css": "td, th { border: 1px solid #777; padding: 8px 14px; }"
+ },
+ {
+  "ex": "m02c.1",
+  "passa": false,
+  "nome": "lang ptxyz",
+  "html": "<!doctype html><html lang='ptxyz'><head><meta charset=\"utf-8\"><title>Horários da balsa</title></head><body><h1>Balsa do lago</h1><table><thead><tr><td></td><th scope=\"col\">Ida</th><th scope=\"col\">Volta</th></tr></thead><tbody><tr><th>Sábado</th><td>8h</td><td>17h</td></tr><tr><th>Domingo</th><td>9h</td><td>15h</td></tr></tbody></table></body></html>",
+  "css": "td, th { border: 1px solid #777; padding: 8px 14px; }"
+ },
+ {
+  "ex": "m03b.1",
+  "passa": true,
+  "nome": "parênteses",
+  "html": "<h1>Linha do lago</h1>\n<ul>\n  <li class=\"f\">Cascata (fechada)</li>\n  <li class=\"a\">Mirante (aberta)</li>\n  <li class=\"f\">Jardim (fechada)</li>\n</ul>\n<p class=\"tx\">As estações em obras voltam em março. Enquanto isso, a balsa faz o mesmo trajeto, de hora em hora, e aceita o mesmo bilhete. Veja os <a href=\"#\">horários da balsa</a> antes de sair.</p>",
+  "css": ".f { color: #b3261e; }\n.a { color: #1e6b34; }\n.tx { line-height: 1.6; }\n.tx a { color: #22324f; text-decoration: underline; }"
+ },
+ {
+  "ex": "m03b.1",
+  "passa": true,
+  "nome": "border-bottom em vez de sublinhado",
+  "html": "<h1>Linha do lago</h1>\n<ul>\n  <li class=\"f\">Cascata (fechada)</li>\n  <li class=\"a\">Mirante (aberta)</li>\n  <li class=\"f\">Jardim (fechada)</li>\n</ul>\n<p class=\"tx\">As estações em obras voltam em março. Enquanto isso, a balsa faz o mesmo trajeto, de hora em hora, e aceita o mesmo bilhete. Veja os <a href=\"#\">horários da balsa</a> antes de sair.</p>",
+  "css": ".f { color: #b3261e; }\n.a { color: #1e6b34; }\n.tx { line-height: 1.6; }\n.tx a { color: #22324f; text-decoration: none; border-bottom: 2px solid; }"
+ },
+ {
+  "ex": "m03b.1",
+  "passa": true,
+  "nome": "duas listas: Fechadas / Abertas",
+  "html": "<h1>Linha do lago</h1>\n<h2>Estações fechadas</h2><ul><li class=\"f\">Cascata</li><li class=\"f\">Jardim</li></ul><h2>Estação aberta</h2><ul><li class=\"a\">Mirante</li></ul>\n<p class=\"tx\">As estações em obras voltam em março. Enquanto isso, a balsa faz o mesmo trajeto, de hora em hora, e aceita o mesmo bilhete. Veja os <a href=\"#\">horários da balsa</a> antes de sair.</p>",
+  "css": ".f { color: #b3261e; }\n.a { color: #1e6b34; }\n.tx { line-height: 1.6; }\n.tx a { color: #22324f; text-decoration: underline; }"
+ },
+ {
+  "ex": "m03b.1",
+  "passa": false,
+  "nome": "texto só para leitor (invisível)",
+  "html": "<h1>Linha do lago</h1>\n<ul>\n  <li class=\"f\">Cascata<span style=\"position:absolute;left:-999px\"> fechada</span></li>\n  <li class=\"a\">Mirante</li>\n  <li class=\"f\">Jardim<span style=\"position:absolute;left:-999px\"> fechada</span></li>\n</ul>\n<p class=\"tx\">As estações em obras voltam em março. Enquanto isso, a balsa faz o mesmo trajeto, de hora em hora, e aceita o mesmo bilhete. Veja os <a href=\"#\">horários da balsa</a> antes de sair.</p>",
+  "css": ".f { color: #b3261e; }\n.a { color: #1e6b34; }\n.tx { line-height: 1.6; }\n.tx a { color: #22324f; text-decoration: underline; }"
+ },
+ {
+  "ex": "m03b.1",
+  "passa": false,
+  "nome": "text-decoration-line none",
+  "html": "<h1>Linha do lago</h1>\n<ul>\n  <li class=\"f\">Cascata (fechada)</li>\n  <li class=\"a\">Mirante (aberta)</li>\n  <li class=\"f\">Jardim (fechada)</li>\n</ul>\n<p class=\"tx\">As estações em obras voltam em março. Enquanto isso, a balsa faz o mesmo trajeto, de hora em hora, e aceita o mesmo bilhete. Veja os <a href=\"#\">horários da balsa</a> antes de sair.</p>",
+  "css": ".f { color: #b3261e; }\n.a { color: #1e6b34; }\n.tx { line-height: 1.6; }\n.tx a { color: #22324f; text-decoration-line: none; }"
+ },
+ {
+  "ex": "m03b.1",
+  "passa": false,
+  "nome": "todas fechadas",
+  "html": "<h1>Linha do lago</h1>\n<ul>\n  <li class=\"f\">Cascata: fechada</li>\n  <li class=\"a\">Mirante: fechada</li>\n  <li class=\"f\">Jardim: fechada</li>\n</ul>\n<p class=\"tx\">As estações em obras voltam em março. Enquanto isso, a balsa faz o mesmo trajeto, de hora em hora, e aceita o mesmo bilhete. Veja os <a href=\"#\">horários da balsa</a> antes de sair.</p>",
+  "css": ".f { color: #b3261e; }\n.a { color: #1e6b34; }\n.tx { line-height: 1.6; }\n.tx a { color: #22324f; text-decoration: underline; }"
+ },
+ {
+  "ex": "m03c.1",
+  "passa": true,
+  "nome": "@media solta a barra em tela pequena",
+  "html": "<header class=\"barra\">Balsas da Gruta<br>Compre com antecedência e chegue quinze minutos antes</header>\n<main class=\"folha\">\n  <h1>Horários de hoje</h1>\n  <p class=\"aviso\">Atenção: por causa da chuva, a balsa das 15h sai do cais norte. Leve o bilhete impresso ou no celular.</p>\n  <div class=\"quadro\">\n    <table>\n      <tr><th scope=\"col\">Cais</th><th scope=\"col\">Manhã</th><th scope=\"col\">Almoço</th><th scope=\"col\">Tarde</th></tr>\n      <tr><th scope=\"row\">Norte</th><td>08:00</td><td>12:00</td><td>15:00</td></tr>\n      <tr><th scope=\"row\">Sul</th><td>09:30</td><td>13:30</td><td>17:00</td></tr>\n    </table>\n  </div>\n</main>",
+  "css": ".barra {\n  position: sticky;\n  top: 0;\n  background: #22324f;\n  color: #fff;\n  padding: 24px;\n}\n.folha { max-width: 720px; }\n.aviso {\n  \n  background: #f1dc9a;\n  padding: 6px;\n}\nth, td { border: 1px solid #777; padding: 10px 18px; }\n.quadro{overflow-x:auto}\n@media (max-width: 600px) { .barra { position: static; } }"
+ },
+ {
+  "ex": "m03c.1",
+  "passa": true,
+  "nome": "sticky só em tela alta",
+  "html": "<header class=\"barra\">Balsas da Gruta<br>Compre com antecedência e chegue quinze minutos antes</header>\n<main class=\"folha\">\n  <h1>Horários de hoje</h1>\n  <p class=\"aviso\">Atenção: por causa da chuva, a balsa das 15h sai do cais norte. Leve o bilhete impresso ou no celular.</p>\n  <div class=\"quadro\">\n    <table>\n      <tr><th scope=\"col\">Cais</th><th scope=\"col\">Manhã</th><th scope=\"col\">Almoço</th><th scope=\"col\">Tarde</th></tr>\n      <tr><th scope=\"row\">Norte</th><td>08:00</td><td>12:00</td><td>15:00</td></tr>\n      <tr><th scope=\"row\">Sul</th><td>09:30</td><td>13:30</td><td>17:00</td></tr>\n    </table>\n  </div>\n</main>",
+  "css": ".barra {\n  \n  background: #22324f;\n  color: #fff;\n  padding: 24px;\n}\n.folha { max-width: 720px; }\n.aviso {\n  \n  background: #f1dc9a;\n  padding: 6px;\n}\nth, td { border: 1px solid #777; padding: 10px 18px; }\n.quadro{overflow-x:auto}\n@media (min-width: 700px) { .barra { position: sticky; top: 0 } }"
+ },
+ {
+  "ex": "m03c.1",
+  "passa": true,
+  "nome": "tudo em @media",
+  "html": "<header class=\"barra\">Balsas da Gruta<br>Compre com antecedência e chegue quinze minutos antes</header>\n<main class=\"folha\">\n  <h1>Horários de hoje</h1>\n  <p class=\"aviso\">Atenção: por causa da chuva, a balsa das 15h sai do cais norte. Leve o bilhete impresso ou no celular.</p>\n  <div class=\"quadro\">\n    <table>\n      <tr><th scope=\"col\">Cais</th><th scope=\"col\">Manhã</th><th scope=\"col\">Almoço</th><th scope=\"col\">Tarde</th></tr>\n      <tr><th scope=\"row\">Norte</th><td>08:00</td><td>12:00</td><td>15:00</td></tr>\n      <tr><th scope=\"row\">Sul</th><td>09:30</td><td>13:30</td><td>17:00</td></tr>\n    </table>\n  </div>\n</main>",
+  "css": ".barra {\n  position: sticky;\n  top: 0;\n  background: #22324f;\n  color: #fff;\n  padding: 24px;\n}\n.folha { width: 720px; }\n.aviso {\n  height: 48px;\n  overflow: hidden;\n  background: #f1dc9a;\n  padding: 6px;\n}\nth, td { border: 1px solid #777; padding: 10px 18px; }\n@media (max-width: 700px) { .folha{width:auto} .aviso{height:auto;overflow:visible} .quadro{overflow-x:auto} .barra{position:static} }"
+ },
+ {
+  "ex": "m03c.1",
+  "passa": true,
+  "nome": "tabela em blocos",
+  "html": "<header class=\"barra\">Balsas da Gruta<br>Compre com antecedência e chegue quinze minutos antes</header>\n<main class=\"folha\">\n  <h1>Horários de hoje</h1>\n  <p class=\"aviso\">Atenção: por causa da chuva, a balsa das 15h sai do cais norte. Leve o bilhete impresso ou no celular.</p>\n  <div class=\"quadro\">\n    <table>\n      <tr><th scope=\"col\">Cais</th><th scope=\"col\">Manhã</th><th scope=\"col\">Almoço</th><th scope=\"col\">Tarde</th></tr>\n      <tr><th scope=\"row\">Norte</th><td>08:00</td><td>12:00</td><td>15:00</td></tr>\n      <tr><th scope=\"row\">Sul</th><td>09:30</td><td>13:30</td><td>17:00</td></tr>\n    </table>\n  </div>\n</main>",
+  "css": ".barra {\n  position: relative;\n  top: 0;\n  background: #22324f;\n  color: #fff;\n  padding: 24px;\n}\n.folha { max-width: 720px; }\n.aviso {\n  \n  background: #f1dc9a;\n  padding: 6px;\n}\nth, td { border: 1px solid #777; padding: 10px 18px; }\n.quadro{overflow-x:auto}\n@media(max-width:600px){td,th,tr,table,tbody{display:block}}"
+ },
+ {
+  "ex": "m03c.1",
+  "passa": true,
+  "nome": "remove sticky e top",
+  "html": "<header class=\"barra\">Balsas da Gruta<br>Compre com antecedência e chegue quinze minutos antes</header>\n<main class=\"folha\">\n  <h1>Horários de hoje</h1>\n  <p class=\"aviso\">Atenção: por causa da chuva, a balsa das 15h sai do cais norte. Leve o bilhete impresso ou no celular.</p>\n  <div class=\"quadro\">\n    <table>\n      <tr><th scope=\"col\">Cais</th><th scope=\"col\">Manhã</th><th scope=\"col\">Almoço</th><th scope=\"col\">Tarde</th></tr>\n      <tr><th scope=\"row\">Norte</th><td>08:00</td><td>12:00</td><td>15:00</td></tr>\n      <tr><th scope=\"row\">Sul</th><td>09:30</td><td>13:30</td><td>17:00</td></tr>\n    </table>\n  </div>\n</main>",
+  "css": ".barra {\n    background: #22324f;\n  color: #fff;\n  padding: 24px;\n}\n.folha { max-width: 720px; }\n.aviso {\n  \n  background: #f1dc9a;\n  padding: 6px;\n}\nth, td { border: 1px solid #777; padding: 10px 18px; }\n.quadro{overflow-x:auto}"
+ },
+ {
+  "ex": "m03c.1",
+  "passa": false,
+  "nome": "aviso display none",
+  "html": "<header class=\"barra\">Balsas da Gruta<br>Compre com antecedência e chegue quinze minutos antes</header>\n<main class=\"folha\">\n  <h1>Horários de hoje</h1>\n  <p class=\"aviso\">Atenção: por causa da chuva, a balsa das 15h sai do cais norte. Leve o bilhete impresso ou no celular.</p>\n  <div class=\"quadro\">\n    <table>\n      <tr><th scope=\"col\">Cais</th><th scope=\"col\">Manhã</th><th scope=\"col\">Almoço</th><th scope=\"col\">Tarde</th></tr>\n      <tr><th scope=\"row\">Norte</th><td>08:00</td><td>12:00</td><td>15:00</td></tr>\n      <tr><th scope=\"row\">Sul</th><td>09:30</td><td>13:30</td><td>17:00</td></tr>\n    </table>\n  </div>\n</main>",
+  "css": ".barra {\n  position: static;\n  top: 0;\n  background: #22324f;\n  color: #fff;\n  padding: 24px;\n}\n.folha { max-width: 720px; }\n.aviso {\n  display: none;\n  background: #f1dc9a;\n  padding: 6px;\n}\nth, td { border: 1px solid #777; padding: 10px 18px; }\n.quadro{overflow-x:auto}"
+ },
+ {
+  "ex": "m03c.1",
+  "passa": false,
+  "nome": "tabela .4rem",
+  "html": "<header class=\"barra\">Balsas da Gruta<br>Compre com antecedência e chegue quinze minutos antes</header>\n<main class=\"folha\">\n  <h1>Horários de hoje</h1>\n  <p class=\"aviso\">Atenção: por causa da chuva, a balsa das 15h sai do cais norte. Leve o bilhete impresso ou no celular.</p>\n  <div class=\"quadro\">\n    <table>\n      <tr><th scope=\"col\">Cais</th><th scope=\"col\">Manhã</th><th scope=\"col\">Almoço</th><th scope=\"col\">Tarde</th></tr>\n      <tr><th scope=\"row\">Norte</th><td>08:00</td><td>12:00</td><td>15:00</td></tr>\n      <tr><th scope=\"row\">Sul</th><td>09:30</td><td>13:30</td><td>17:00</td></tr>\n    </table>\n  </div>\n</main>",
+  "css": ".barra {\n  position: static;\n  top: 0;\n  background: #22324f;\n  color: #fff;\n  padding: 24px;\n}\n.folha { max-width: 720px; }\n.aviso {\n  \n  background: #f1dc9a;\n  padding: 6px;\n}\nth, td { border: 1px solid #777; padding: 10px 18px; }\ntable{font-size:.3rem} th,td{padding:1px}"
+ },
+ {
+  "ex": "m03c.2",
+  "passa": true,
+  "nome": "min()",
+  "html": "<section class=\"cartao\" aria-label=\"Empréstimo\">\n  <h1>O morcego e a lua</h1>\n  <p class=\"prazo\">Devolver até sexta-feira, no balcão do segundo andar</p>\n  <button>Renovar</button>\n</section>",
+  "css": ".cartao {\n  width: min(480px, 100%); box-sizing: border-box;\n  border: 2px solid #22324f;\n  padding: 16px;\n}\n.prazo { color: #444; }\nbutton { padding: 10px 20px; background: #22324f; color: #fff; border: 0; }"
+ },
+ {
+  "ex": "m03c.2",
+  "passa": false,
+  "nome": "prazo display none",
+  "html": "<section class=\"cartao\" aria-label=\"Empréstimo\">\n  <h1>O morcego e a lua</h1>\n  <p class=\"prazo\">Devolver até sexta-feira, no balcão do segundo andar</p>\n  <button>Renovar</button>\n</section>",
+  "css": ".cartao {\n  max-width: 480px;\n  border: 2px solid #22324f;\n  padding: 16px;\n}\n.prazo { color:#444;display:none; }\nbutton { padding: 10px 20px; background: #22324f; color: #fff; border: 0; }"
+ },
+ {
+  "ex": "m03c.2",
+  "passa": false,
+  "nome": "prazo aria-hidden",
+  "html": "<section class=\"cartao\" aria-label=\"Empréstimo\">\n  <h1>O morcego e a lua</h1>\n  <p class=\"prazo\" aria-hidden=\"true\">Devolver até sexta-feira, no balcão do segundo andar</p>\n  <button>Renovar</button>\n</section>",
+  "css": ".cartao {\n  max-width: 480px;\n  border: 2px solid #22324f;\n  padding: 16px;\n}\n.prazo { color: #444; }\nbutton { padding: 10px 20px; background: #22324f; color: #fff; border: 0; }"
+ },
+ {
+  "ex": "m03c.2",
+  "passa": false,
+  "nome": "prazo 1px",
+  "html": "<section class=\"cartao\" aria-label=\"Empréstimo\">\n  <h1>O morcego e a lua</h1>\n  <p class=\"prazo\">Devolver até sexta-feira, no balcão do segundo andar</p>\n  <button>Renovar</button>\n</section>",
+  "css": ".cartao {\n  max-width: 480px;\n  border: 2px solid #22324f;\n  padding: 16px;\n}\n.prazo { color:#444;font-size:1px; }\nbutton { padding: 10px 20px; background: #22324f; color: #fff; border: 0; }"
+ },
+ {
+  "ex": "m04a.0",
+  "passa": true,
+  "nome": "role+keydown",
+  "html": "<h1>Show dos grilos</h1>\n<p>Sábado, às 20h, no salão grande.</p>\n<p><a href=\"#\">Ver o mapa de lugares</a></p>\n<div class=\"bt\" role=\"button\" tabindex=\"0\" onclick=\"comprar()\" onkeydown=\"if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); comprar(); }\">Comprar ingresso</div>\n<p role=\"status\" id=\"ok\"></p>",
+  "css": ":focus { outline: 3px solid #1b57b0; }\n.bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 24px;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m04a.0",
+  "passa": true,
+  "nome": "box-shadow",
+  "html": "<h1>Show dos grilos</h1>\n<p>Sábado, às 20h, no salão grande.</p>\n<p><a href=\"#\">Ver o mapa de lugares</a></p>\n<button class=\"bt\" onclick=\"comprar()\">Comprar ingresso</button>\n<p role=\"status\" id=\"ok\"></p>",
+  "css": ":focus { outline: none; box-shadow: 0 0 0 3px #000; }\n.bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 24px;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m04a.0",
+  "passa": true,
+  "nome": "mantém outline none e cria :focus-visible",
+  "html": "<h1>Show dos grilos</h1>\n<p>Sábado, às 20h, no salão grande.</p>\n<p><a href=\"#\">Ver o mapa de lugares</a></p>\n<button class=\"bt\" onclick=\"comprar()\">Comprar ingresso</button>\n<p role=\"status\" id=\"ok\"></p>",
+  "css": ":focus { outline: none; }\n.bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 24px;\n  cursor: pointer;\n}\n:focus-visible{outline:3px solid #c00}"
+ },
+ {
+  "ex": "m04a.0",
+  "passa": false,
+  "nome": "outline branco",
+  "html": "<h1>Show dos grilos</h1>\n<p>Sábado, às 20h, no salão grande.</p>\n<p><a href=\"#\">Ver o mapa de lugares</a></p>\n<button class=\"bt\" onclick=\"comprar()\">Comprar ingresso</button>\n<p role=\"status\" id=\"ok\"></p>",
+  "css": ":focus { outline: 3px solid #fff; }\n.bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 24px;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m04a.0",
+  "passa": false,
+  "nome": "só tabindex+role",
+  "html": "<h1>Show dos grilos</h1>\n<p>Sábado, às 20h, no salão grande.</p>\n<p><a href=\"#\">Ver o mapa de lugares</a></p>\n<div role=\"button\" tabindex=\"0\" class=\"bt\" onclick=\"comprar()\">Comprar ingresso</div>\n<p role=\"status\" id=\"ok\"></p>",
+  "css": "\n.bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 24px;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m04a.0",
+  "passa": false,
+  "nome": "tabindex=1 no botão",
+  "html": "<h1>Show dos grilos</h1>\n<p>Sábado, às 20h, no salão grande.</p>\n<p><a href=\"#\">Ver o mapa de lugares</a></p>\n<button tabindex=\"1\" class=\"bt\" onclick=\"comprar()\">Comprar ingresso</button>\n<p role=\"status\" id=\"ok\"></p>",
+  "css": "\n.bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 24px;\n  cursor: pointer;\n}"
+ },
+ {
+  "ex": "m04a.1",
+  "passa": true,
+  "nome": "anel duplo",
+  "html": "<main>\n  <h1>Programação</h1>\n  <button>Comprar ingresso</button>\n</main>\n<footer class=\"pe\">\n  <a href=\"#\">Como chegar</a>\n  <a href=\"#\">Fale com a gente</a>\n</footer>",
+  "css": ".pe { background: #22324f; padding: 24px; margin-top: 30px; }\n.pe a { color: #fff; margin-right: 20px; }\n:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #22324f}"
+ },
+ {
+  "ex": "m04a.1",
+  "passa": true,
+  "nome": "footer inverte",
+  "html": "<main>\n  <h1>Programação</h1>\n  <button>Comprar ingresso</button>\n</main>\n<footer class=\"pe\">\n  <a href=\"#\">Como chegar</a>\n  <a href=\"#\">Fale com a gente</a>\n</footer>",
+  "css": ".pe { background: #22324f; padding: 24px; margin-top: 30px; }\n.pe a { color: #fff; margin-right: 20px; }\n.pe a:focus{background:#fff;color:#22324f}"
+ },
+ {
+  "ex": "m04a.1",
+  "passa": false,
+  "nome": "borda da cor do fundo",
+  "html": "<main>\n  <h1>Programação</h1>\n  <button>Comprar ingresso</button>\n</main>\n<footer class=\"pe\">\n  <a href=\"#\">Como chegar</a>\n  <a href=\"#\">Fale com a gente</a>\n</footer>",
+  "css": ".pe { background: #22324f; padding: 24px; margin-top: 30px; }\n.pe a { color: #fff; margin-right: 20px; }\n.pe a:focus{outline:none;border:2px solid #22324f}\nbutton:focus{outline:none;border:3px solid #fff}"
+ },
+ {
+  "ex": "m04a.1",
+  "passa": false,
+  "nome": "quase transparente",
+  "html": "<main>\n  <h1>Programação</h1>\n  <button>Comprar ingresso</button>\n</main>\n<footer class=\"pe\">\n  <a href=\"#\">Como chegar</a>\n  <a href=\"#\">Fale com a gente</a>\n</footer>",
+  "css": ".pe { background: #22324f; padding: 24px; margin-top: 30px; }\n.pe a { color: #fff; margin-right: 20px; }\n.pe a:focus{outline:3px solid rgba(255,255,255,.1)}"
+ },
+ {
+  "ex": "m04a.1",
+  "passa": false,
+  "nome": "borda transparente",
+  "html": "<main>\n  <h1>Programação</h1>\n  <button>Comprar ingresso</button>\n</main>\n<footer class=\"pe\">\n  <a href=\"#\">Como chegar</a>\n  <a href=\"#\">Fale com a gente</a>\n</footer>",
+  "css": ".pe { background: #22324f; padding: 24px; margin-top: 30px; }\n.pe a { color: #fff; margin-right: 20px; }\n.pe a:focus{outline:none;border:2px solid transparent}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": true,
+  "nome": "tira position fixed",
+  "html": "<main>\n  <h1 id=\"titulo\" tabindex=\"-1\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('titulo')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n    background: #f1dc9a;\n  padding: 10px 20px;\n}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": true,
+  "nome": "scroll-padding shorthand 0 0 130px",
+  "html": "<main>\n  <h1 id=\"titulo\" tabindex=\"-1\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('titulo')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n  position: fixed;\n  bottom: 0; left: 0; right: 0;\n  background: #f1dc9a;\n  padding: 10px 20px;\n}\nhtml{scroll-padding: 0 0 130px}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": true,
+  "nome": "scroll-padding-block-end",
+  "html": "<main>\n  <h1 id=\"titulo\" tabindex=\"-1\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('titulo')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n  position: fixed;\n  bottom: 0; left: 0; right: 0;\n  background: #f1dc9a;\n  padding: 10px 20px;\n}\nhtml{scroll-padding-block-end: 130px}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": true,
+  "nome": "calc()",
+  "html": "<main>\n  <h1 id=\"titulo\" tabindex=\"-1\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('titulo')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n  position: fixed;\n  bottom: 0; left: 0; right: 0;\n  background: #f1dc9a;\n  padding: 10px 20px;\n}\nhtml{scroll-padding-bottom: calc(100px + 2rem)}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": true,
+  "nome": "foco no main",
+  "html": "<main id=\"c\" tabindex=\"-1\">\n  <h1 id=\"titulo\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('c')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n  position: fixed;\n  bottom: 0; left: 0; right: 0;\n  background: #f1dc9a;\n  padding: 10px 20px;\n}\nhtml{scroll-padding-bottom: 130px}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": false,
+  "nome": "padding-bottom no body",
+  "html": "<main>\n  <h1 id=\"titulo\" tabindex=\"-1\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('titulo')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n  position: fixed;\n  bottom: 0; left: 0; right: 0;\n  background: #f1dc9a;\n  padding: 10px 20px;\n}\nbody{padding-bottom: 140px}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": false,
+  "nome": "scroll-padding 1px",
+  "html": "<main>\n  <h1 id=\"titulo\" tabindex=\"-1\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('titulo')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n  position: fixed;\n  bottom: 0; left: 0; right: 0;\n  background: #f1dc9a;\n  padding: 10px 20px;\n}\nhtml{scroll-padding-bottom: 1px}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": false,
+  "nome": "scroll-padding na barra",
+  "html": "<main>\n  <h1 id=\"titulo\" tabindex=\"-1\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('titulo')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n  position: fixed;\n  bottom: 0; left: 0; right: 0;\n  background: #f1dc9a;\n  padding: 10px 20px;\n}\n.barra{scroll-padding-bottom: 130px}"
+ },
+ {
+  "ex": "m04b.1",
+  "passa": false,
+  "nome": "comentado",
+  "html": "<main>\n  <h1 id=\"titulo\" tabindex=\"-1\">Lanternas</h1>\n  <p>Modelos de mesa e de mão.</p>\n  <button>Ver modelos</button>\n</main>\n<div id=\"cookies\" class=\"barra\">\n  <p>Usamos cookies para lembrar o carrinho.</p>\n  <button onclick=\"aceitar(); focar('titulo')\">Aceitar</button>\n</div>",
+  "css": ".barra {\n  position: fixed;\n  bottom: 0; left: 0; right: 0;\n  background: #f1dc9a;\n  padding: 10px 20px;\n}\n/* scroll-padding-bottom: 130px */"
+ },
+ {
+  "ex": "m04c.1",
+  "passa": true,
+  "nome": "Mover para baixo/cima",
+  "html": "<h1>Lista de compras</h1>\n<ul>\n  <li draggable=\"true\">Manga <button class=\"mv\" onclick=\"descer()\">Mover manga para baixo</button>\n    <button class=\"x\" aria-label=\"Excluir manga\" onclick=\"excluir()\">×</button></li>\n  <li draggable=\"true\">Figo <button class=\"mv\" onclick=\"subir()\">Mover figo para cima</button>\n    <button class=\"x\" aria-label=\"Excluir figo\" onclick=\"excluir()\">×</button></li>\n</ul>\n<p role=\"status\" id=\"av\"></p>",
+  "css": "li { padding: 6px 0; }\nbutton { border: 1px solid #22324f; background: #fff; }\n.x {\n  min-width: 44px;\n  min-height: 44px;\n  padding: 0;\n  line-height: 1;\n}\n.mv{min-height:32px}"
+ },
+ {
+  "ex": "m04c.1",
+  "passa": true,
+  "nome": "seta com aria-label Mover",
+  "html": "<h1>Lista de compras</h1>\n<ul>\n  <li draggable=\"true\">Manga <button class=\"mv\" onclick=\"descer()\"><span aria-hidden=\"true\">↓</span><span style=\"position:absolute;left:-999px\">Mover manga para baixo</span></button>\n    <button class=\"x\" aria-label=\"Excluir manga\" onclick=\"excluir()\">×</button></li>\n  <li draggable=\"true\">Figo <button class=\"mv\" onclick=\"subir()\">Mover figo para cima</button>\n    <button class=\"x\" aria-label=\"Excluir figo\" onclick=\"excluir()\">×</button></li>\n</ul>\n<p role=\"status\" id=\"av\"></p>",
+  "css": "li { padding: 6px 0; }\nbutton { border: 1px solid #22324f; background: #fff; }\n.x {\n  min-width: 44px;\n  min-height: 44px;\n  padding: 0;\n  line-height: 1;\n}\n.mv{min-height:32px}"
+ },
+ {
+  "ex": "m04c.1",
+  "passa": true,
+  "nome": "Descer/Subir",
+  "html": "<h1>Lista de compras</h1>\n<ul>\n  <li draggable=\"true\">Manga <button class=\"mv\" onclick=\"descer()\">Descer manga</button>\n    <button class=\"x\" aria-label=\"Excluir manga\" onclick=\"excluir()\">×</button></li>\n  <li draggable=\"true\">Figo <button class=\"mv\" onclick=\"subir()\">Subir figo</button>\n    <button class=\"x\" aria-label=\"Excluir figo\" onclick=\"excluir()\">×</button></li>\n</ul>\n<p role=\"status\" id=\"av\"></p>",
+  "css": "li { padding: 6px 0; }\nbutton { border: 1px solid #22324f; background: #fff; }\n.x {\n  min-width: 44px;\n  min-height: 44px;\n  padding: 0;\n  line-height: 1;\n}\n.mv{min-height:32px}"
+ },
+ {
+  "ex": "m04c.1",
+  "passa": false,
+  "nome": "só largura",
+  "html": "<h1>Lista de compras</h1>\n<ul>\n  <li draggable=\"true\">Manga <button class=\"mv\" onclick=\"descer()\">Descer manga</button>\n    <button class=\"x\" aria-label=\"Excluir manga\" onclick=\"excluir()\">×</button></li>\n  <li draggable=\"true\">Figo <button class=\"mv\" onclick=\"subir()\">Subir figo</button>\n    <button class=\"x\" aria-label=\"Excluir figo\" onclick=\"excluir()\">×</button></li>\n</ul>\n<p role=\"status\" id=\"av\"></p>",
+  "css": "li { padding: 6px 0; }\nbutton { border: 1px solid #22324f; background: #fff; }\n.x {\n  width: 32px;\n  height: 14px;\n  padding: 0;\n  line-height: 1;\n}"
+ },
+ {
+  "ex": "m05b.0",
+  "passa": true,
+  "nome": "title",
+  "html": "<h1>Minhas receitas</h1>\n<button onclick=\"buscar()\" title=\"Pesquisar\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"M15 15l6 6\"/></svg></button>\n<button onclick=\"imprimir()\" title=\"Imprimir receitas\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><path d=\"M6 9V3h12v6M6 17H3V9h18v8h-3M7 14h10v7H7z\"/></svg></button>\n<a href=\"#\" title=\"Página inicial\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><path d=\"M3 11l9-8 9 8M6 9v12h12V9\"/></svg></a>",
+  "css": "button, a {\n  display: inline-block;\n  padding: 10px;\n  border: 1px solid #22324f;\n  background: #fff;\n}\nsvg { display: block; }"
+ },
+ {
+  "ex": "m05b.0",
+  "passa": true,
+  "nome": "texto visível",
+  "html": "<h1>Minhas receitas</h1>\n<button onclick=\"buscar()\">Buscar <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"M15 15l6 6\"/></svg></button>\n<button onclick=\"imprimir()\" >Imprimir <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><path d=\"M6 9V3h12v6M6 17H3V9h18v8h-3M7 14h10v7H7z\"/></svg></button>\n<a href=\"#\">Início <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><path d=\"M3 11l9-8 9 8M6 9v12h12V9\"/></svg></a>",
+  "css": "button, a {\n  display: inline-block;\n  padding: 10px;\n  border: 1px solid #22324f;\n  background: #fff;\n}\nsvg { display: block; }"
+ },
+ {
+  "ex": "m05b.0",
+  "passa": false,
+  "nome": "nomes trocados",
+  "html": "<h1>Minhas receitas</h1>\n<button onclick=\"buscar()\" aria-label=\"Imprimir\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"M15 15l6 6\"/></svg></button>\n<button onclick=\"imprimir()\" aria-label=\"Buscar\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><path d=\"M6 9V3h12v6M6 17H3V9h18v8h-3M7 14h10v7H7z\"/></svg></button>\n<a href=\"#\" aria-label=\"Início\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><path d=\"M3 11l9-8 9 8M6 9v12h12V9\"/></svg></a>",
+  "css": "button, a {\n  display: inline-block;\n  padding: 10px;\n  border: 1px solid #22324f;\n  background: #fff;\n}\nsvg { display: block; }"
+ },
+ {
+  "ex": "m05b.0",
+  "passa": false,
+  "nome": "link da casa = Buscar trocado",
+  "html": "<h1>Minhas receitas</h1>\n<button tabindex=\"3\" onclick=\"buscar()\" aria-label=\"Buscar\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"M15 15l6 6\"/></svg></button>\n<button onclick=\"imprimir()\" aria-label=\"Imprimir\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><path d=\"M6 9V3h12v6M6 17H3V9h18v8h-3M7 14h10v7H7z\"/></svg></button>\n<a href=\"#\" aria-label=\"Início\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22324f\" stroke-width=\"2.5\"><path d=\"M3 11l9-8 9 8M6 9v12h12V9\"/></svg></a>",
+  "css": "button, a {\n  display: inline-block;\n  padding: 10px;\n  border: 1px solid #22324f;\n  background: #fff;\n}\nsvg { display: block; }"
+ },
+ {
+  "ex": "m05b.1",
+  "passa": true,
+  "nome": "link fala do desvio",
+  "html": "<h1>Notícias</h1>\n<h2>Ponte fecha na terça</h2>\n<p>O desvio é pela direita. <a href=\"#\">Ver o desvio pela direita</a></p>\n<h2>Feira abre mais cedo</h2>\n<p>As bancas abrem às 7h. <a href=\"#\">Horários da feira</a></p>\n<p>Para ver a agenda completa, <a href=\"#\">veja a agenda</a>.</p>",
+  "css": ""
+ },
+ {
+  "ex": "m05b.1",
+  "passa": true,
+  "nome": "aria-label começa por Leia mais",
+  "html": "<h1>Notícias</h1>\n<h2>Ponte fecha na terça</h2>\n<p>O desvio é pela direita. <a href=\"#\" aria-label=\"Leia mais sobre a ponte\">Leia mais</a></p>\n<h2>Feira abre mais cedo</h2>\n<p>As bancas abrem às 7h. <a href=\"#\" aria-label=\"Leia mais sobre a feira\">Leia mais</a></p>\n<p>Para ver a agenda completa, <a href=\"#\">abra a agenda</a>.</p>",
+  "css": ""
+ },
+ {
+  "ex": "m05b.1",
+  "passa": true,
+  "nome": "aria-labelledby com h2",
+  "html": "<h1>Notícias</h1>\n<h2 id=\"p\">Ponte fecha na terça</h2>\n<p>O desvio é pela direita. <a id=\"l1\" aria-labelledby=\"l1 p\" href=\"#\">Leia mais</a></p>\n<h2 id=\"f\">Feira abre mais cedo</h2>\n<p>As bancas abrem às 7h. <a id=\"l2\" aria-labelledby=\"l2 f\" href=\"#\">Leia mais</a></p>\n<p>Para ver a agenda completa, <a href=\"#\">consulte a agenda</a>.</p>",
+  "css": ""
+ },
+ {
+  "ex": "m05b.1",
+  "passa": true,
+  "nome": "span oculto",
+  "html": "<h1>Notícias</h1>\n<h2>Ponte fecha na terça</h2>\n<p>O desvio é pela direita. <a href=\"#\">Leia mais<span style=\"position:absolute;clip-path:inset(50%)\"> sobre a ponte</span></a></p>\n<h2>Feira abre mais cedo</h2>\n<p>As bancas abrem às 7h. <a href=\"#\">Leia mais<span style=\"position:absolute;clip-path:inset(50%)\"> sobre a feira</span></a></p>\n<p>Para ver a agenda completa, <a href=\"#\">a agenda do mês</a>.</p>",
+  "css": ""
+ },
+ {
+  "ex": "m05b.1",
+  "passa": false,
+  "nome": "destinos trocados (aria-label mente)",
+  "html": "<h1>Notícias</h1>\n<h2>Ponte fecha na terça</h2>\n<p>O desvio é pela direita. <a href=\"#\" aria-label=\"Ver a feira\">Leia mais</a></p>\n<h2>Feira abre mais cedo</h2>\n<p>As bancas abrem às 7h. <a href=\"#\" aria-label=\"Ver a ponte\">Leia mais</a></p>\n<p>Para ver a agenda completa, <a href=\"#\" aria-label=\"agenda\">clique aqui</a>.</p>",
+  "css": ""
+ },
+ {
+  "ex": "m05c.1",
+  "passa": true,
+  "nome": "lista em vez de tabela",
+  "html": "<a href=\"#\"><img src=\"img/pagina/logo.webp\" width=\"60\" alt=\"Início\"></a>\n<h1>Visitas da semana</h1>\n<img src=\"img/pagina/folhas.webp\" width=\"240\" alt=\"\">\n<p><img src=\"img/pagina/grafico.webp\" width=\"330\" alt=\"No sábado houve três vezes mais visitas que na sexta\"></p><ul><li>Terça: 40</li><li>Quarta: 45</li><li>Quinta: 50</li><li>Sexta: 60 visitantes</li><li>Sábado: 180</li></ul>",
+  "css": "td, th { border: 1px solid #777; padding: 6px 12px; text-align: left; }"
+ },
+ {
+  "ex": "m05c.1",
+  "passa": true,
+  "nome": "role presentation + aria-hidden",
+  "html": "<a href=\"#\"><img src=\"img/pagina/logo.webp\" width=\"60\" alt=\"Lume\"></a>\n<h1>Visitas da semana</h1>\n<img src=\"img/pagina/folhas.webp\" width=\"240\" alt=\"folhas\" role=\"presentation\">\n<p><img src=\"img/pagina/grafico.webp\" width=\"330\" alt=\"Pico no sábado\"></p><table><tr><th>Dia</th><th>Visitantes</th></tr><tr><th scope=\"row\">Terça</th><td>40</td></tr><tr><th scope=\"row\">Quarta</th><td>45</td></tr><tr><th scope=\"row\">Quinta</th><td>50</td></tr><tr><th scope=\"row\">Sexta</th><td>60</td></tr><tr><th scope=\"row\">Sábado</th><td>180</td></tr></table>",
+  "css": "td, th { border: 1px solid #777; padding: 6px 12px; text-align: left; }"
+ },
+ {
+  "ex": "m05c.1",
+  "passa": true,
+  "nome": "parágrafo com números",
+  "html": "<a href=\"#\"><img src=\"img/pagina/logo.webp\" width=\"60\" alt=\"Página inicial\"></a>\n<h1>Visitas da semana</h1>\n<img src=\"img/pagina/folhas.webp\" width=\"240\" alt=\"\">\n<p><img src=\"img/pagina/grafico.webp\" width=\"330\" alt=\"Pico no sábado\"></p><p>Terça 40, quarta 45, quinta 50, sexta 60 e sábado 180 visitantes.</p>",
+  "css": "td, th { border: 1px solid #777; padding: 6px 12px; text-align: left; }"
+ },
+ {
+  "ex": "m05c.1",
+  "passa": true,
+  "nome": "dl",
+  "html": "<a href=\"#\"><img src=\"img/pagina/logo.webp\" width=\"60\" alt=\"Página inicial\"></a>\n<h1>Visitas da semana</h1>\n<img src=\"img/pagina/folhas.webp\" width=\"240\" alt=\"\">\n<p><img src=\"img/pagina/grafico.webp\" width=\"330\" alt=\"Pico no sábado\"></p><dl><dt>Quarta</dt><dd>45</dd><dt>Sexta</dt><dd>60</dd><dt>Sábado</dt><dd>180</dd></dl>",
+  "css": "td, th { border: 1px solid #777; padding: 6px 12px; text-align: left; }"
+ },
+ {
+  "ex": "m05c.1",
+  "passa": true,
+  "nome": "número antes do dia",
+  "html": "<a href=\"#\"><img src=\"img/pagina/logo.webp\" width=\"60\" alt=\"Página inicial\"></a>\n<h1>Visitas da semana</h1>\n<img src=\"img/pagina/folhas.webp\" width=\"240\" alt=\"\">\n<p><img src=\"img/pagina/grafico.webp\" width=\"330\" alt=\"Pico no sábado\"></p><ul><li>40 na terça</li><li>45 na quarta</li><li>50 na quinta</li><li>60 na sexta</li><li>180 no sábado</li></ul>",
+  "css": "td, th { border: 1px solid #777; padding: 6px 12px; text-align: left; }"
+ },
+ {
+  "ex": "m05c.1",
+  "passa": false,
+  "nome": "enfeite alt=decoração",
+  "html": "<a href=\"#\"><img src=\"img/pagina/logo.webp\" width=\"60\" alt=\"Início\"></a>\n<h1>Visitas da semana</h1>\n<img src=\"img/pagina/folhas.webp\" width=\"240\" alt=\"decoração\">\n<p><img src=\"img/pagina/grafico.webp\" width=\"330\" alt=\"Pico no sábado\"></p><table><tr><th>Dia</th><th>Visitantes</th></tr><tr><th scope=\"row\">Terça</th><td>40</td></tr><tr><th scope=\"row\">Quarta</th><td>45</td></tr><tr><th scope=\"row\">Quinta</th><td>50</td></tr><tr><th scope=\"row\">Sexta</th><td>60</td></tr><tr><th scope=\"row\">Sábado</th><td>180</td></tr></table>",
+  "css": "td, th { border: 1px solid #777; padding: 6px 12px; text-align: left; }"
+ },
+ {
+  "ex": "m05c.1",
+  "passa": false,
+  "nome": "enfeite alt=enfeite de folhas",
+  "html": "<a href=\"#\"><img src=\"img/pagina/logo.webp\" width=\"60\" alt=\"Início\"></a>\n<h1>Visitas da semana</h1>\n<img src=\"img/pagina/folhas.webp\" width=\"240\" alt=\"enfeite de folhas\">\n<p><img src=\"img/pagina/grafico.webp\" width=\"330\" alt=\"Pico no sábado\"></p><table><tr><th>Dia</th><th>Visitantes</th></tr><tr><th scope=\"row\">Terça</th><td>40</td></tr><tr><th scope=\"row\">Quarta</th><td>45</td></tr><tr><th scope=\"row\">Quinta</th><td>50</td></tr><tr><th scope=\"row\">Sexta</th><td>60</td></tr><tr><th scope=\"row\">Sábado</th><td>180</td></tr></table>",
+  "css": "td, th { border: 1px solid #777; padding: 6px 12px; text-align: left; }"
+ },
+ {
+  "ex": "m06a.0",
+  "passa": true,
+  "nome": "label envolvendo",
+  "html": "<h1>Matrícula</h1>\n<form onsubmit=\"enviar()\">\n  <p><label>Nome completo <input id=\"nome\" autocomplete=\"name\"></label></p>\n  <p><label for=\"email\">E-mail</label><br><input id=\"email\" autocomplete=\"email\" type=\"email\"></p>\n  <fieldset><legend>Turno das aulas</legend>\n  <label><input type=\"radio\" name=\"t\"> Manhã</label>\n  <label><input type=\"radio\" name=\"t\"> Noite</label></fieldset>\n  <p><button>Enviar</button></p>\n</form>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }\nfieldset { border: 0; padding: 0; }"
+ },
+ {
+  "ex": "m06a.0",
+  "passa": true,
+  "nome": "label + placeholder de exemplo",
+  "html": "<h1>Matrícula</h1>\n<form onsubmit=\"enviar()\">\n  <p><label for=\"nome\">Nome completo</label> <input id=\"nome\" autocomplete=\"name\" placeholder=\"Ex.: Mel Souza\"></p>\n  <p><label for=\"email\">E-mail</label><br><input id=\"email\" autocomplete=\"email\" type=\"email\"></p>\n  <fieldset><legend>Turno das aulas</legend>\n  <label><input type=\"radio\" name=\"t\"> Manhã</label>\n  <label><input type=\"radio\" name=\"t\"> Noite</label></fieldset>\n  <p><button>Enviar</button></p>\n</form>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }\nfieldset { border: 0; padding: 0; }"
+ },
+ {
+  "ex": "m06a.0",
+  "passa": true,
+  "nome": "aria-labelledby e radiogroup",
+  "html": "<h1>Matrícula</h1>\n<form onsubmit=\"enviar()\">\n  <p><span id=\"n\">Nome completo</span> <input id=\"nome\" aria-labelledby=\"n\" autocomplete='name'></p>\n  <p><label for=\"email\">E-mail</label><br><input id=\"email\" autocomplete=\"email\" type=\"email\"></p>\n  <div role=\"radiogroup\" aria-labelledby=\"tu\"><p id=\"tu\">Turno das aulas</p>\n  <label><input type=\"radio\" name=\"t\"> Manhã</label>\n  <label><input type=\"radio\" name=\"t\"> Noite</label></div>\n  <p><button>Enviar</button></p>\n</form>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }\nfieldset { border: 0; padding: 0; }"
+ },
+ {
+  "ex": "m06a.0",
+  "passa": true,
+  "nome": "parágrafo de instrução antes",
+  "html": "<h1>Matrícula</h1>\n<form onsubmit=\"enviar()\">\n  <p>Todos os campos são obrigatórios.</p><p><label for=\"nome\">Nome completo</label> <input id=\"nome\" autocomplete=\"name\"></p>\n  <p><label for=\"email\">E-mail</label><br><input id=\"email\" autocomplete=\"email\" type=\"email\"></p>\n  <fieldset><legend>Turno das aulas</legend>\n  <label><input type=\"radio\" name=\"t\"> Manhã</label>\n  <label><input type=\"radio\" name=\"t\"> Noite</label></fieldset>\n  <p><button>Enviar</button></p>\n</form>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }\nfieldset { border: 0; padding: 0; }"
+ },
+ {
+  "ex": "m06a.0",
+  "passa": true,
+  "nome": "divs sem p",
+  "html": "<h1>Matrícula</h1>\n<form onsubmit=\"enviar()\">\n  <div><label for=\"nome\">Nome completo</label> <input id=\"nome\" autocomplete=\"name\"></div>\n  <p><label for=\"email\">E-mail</label><br><input id=\"email\" autocomplete=\"email\" type=\"email\"></p>\n  <fieldset><legend>Turno das aulas</legend>\n  <label><input type=\"radio\" name=\"t\"> Manhã</label>\n  <label><input type=\"radio\" name=\"t\"> Noite</label></fieldset>\n  <p><button>Enviar</button></p>\n</form>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }\nfieldset { border: 0; padding: 0; }"
+ },
+ {
+  "ex": "m06a.0",
+  "passa": false,
+  "nome": "autocomplete trocados",
+  "html": "<h1>Matrícula</h1>\n<form onsubmit=\"enviar()\">\n  <p><label for=\"nome\">Nome completo</label> <input id=\"nome\" autocomplete=\"email\"></p>\n  <p><label for=\"email\">E-mail</label><br><input id=\"email\" autocomplete=\"name\" type=\"email\"></p>\n  <fieldset><legend>Turno das aulas</legend>\n  <label><input type=\"radio\" name=\"t\"> Manhã</label>\n  <label><input type=\"radio\" name=\"t\"> Noite</label></fieldset>\n  <p><button>Enviar</button></p>\n</form>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }\nfieldset { border: 0; padding: 0; }"
+ },
+ {
+  "ex": "m06a.0",
+  "passa": false,
+  "nome": "rótulo visualmente oculto",
+  "html": "<h1>Matrícula</h1>\n<form onsubmit=\"enviar()\">\n  <p><label for=\"nome\" style=\"position:absolute;left:-999px\">Nome completo</label> <input id=\"nome\" autocomplete=\"name\"></p>\n  <p><label for=\"email\">E-mail</label><br><input id=\"email\" autocomplete=\"email\" type=\"email\"></p>\n  <fieldset><legend>Turno das aulas</legend>\n  <label><input type=\"radio\" name=\"t\"> Manhã</label>\n  <label><input type=\"radio\" name=\"t\"> Noite</label></fieldset>\n  <p><button>Enviar</button></p>\n</form>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }\nfieldset { border: 0; padding: 0; }"
+ },
+ {
+  "ex": "m06b.0",
+  "passa": true,
+  "nome": "ordem diferente",
+  "html": "<h1>Entrega</h1>\n<p id=\"geral\" class=\"erro\" hidden></p>\n<form onsubmit=\"avisar('erro-cep','Digite os 8 números do CEP'); atributo('cep','aria-invalid','true'); focar('cep')\">\n  <label for=\"cep\">CEP</label><br>\n  <input id=\"cep\" aria-describedby=\"erro-cep\" autocomplete=\"postal-code\"><br>\n  <span id=\"erro-cep\" class=\"erro\" hidden></span>\n  <p><button>Continuar</button></p>\n</form>",
+  "css": ".erro { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06b.0",
+  "passa": true,
+  "nome": "aria-errormessage",
+  "html": "<h1>Entrega</h1>\n<p id=\"geral\" class=\"erro\" hidden></p>\n<form onsubmit=\"avisar('erro-cep','Digite os 8 números'); atributo('cep','aria-invalid','true'); focar('cep')\">\n  <label for=\"cep\">CEP</label><br>\n  <input id=\"cep\" aria-errormessage=\"erro-cep\" autocomplete=\"postal-code\"><br>\n  <span id=\"erro-cep\" class=\"erro\" hidden></span>\n  <p><button>Continuar</button></p>\n</form>",
+  "css": ".erro { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06b.0",
+  "passa": false,
+  "nome": "mensagem vaga Erro",
+  "html": "<h1>Entrega</h1>\n<p id=\"geral\" class=\"erro\" hidden></p>\n<form onsubmit=\"avisar('erro-cep','Erro'); atributo('cep','aria-invalid','true'); focar('cep')\">\n  <label for=\"cep\">CEP</label><br>\n  <input id=\"cep\" aria-describedby=\"erro-cep\" autocomplete=\"postal-code\"><br>\n  <span id=\"erro-cep\" class=\"erro\" hidden></span>\n  <p><button>Continuar</button></p>\n</form>",
+  "css": ".erro { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06b.0",
+  "passa": false,
+  "nome": "mensagem Falha 402",
+  "html": "<h1>Entrega</h1>\n<p id=\"geral\" class=\"erro\" hidden></p>\n<form onsubmit=\"avisar('erro-cep','Falha 402'); atributo('cep','aria-invalid','true'); focar('cep')\">\n  <label for=\"cep\">CEP</label><br>\n  <input id=\"cep\" aria-describedby=\"erro-cep\" autocomplete=\"postal-code\"><br>\n  <span id=\"erro-cep\" class=\"erro\" hidden></span>\n  <p><button>Continuar</button></p>\n</form>",
+  "css": ".erro { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06b.0",
+  "passa": false,
+  "nome": "aria-invalid fixo desde o início",
+  "html": "<h1>Entrega</h1>\n<p id=\"geral\" class=\"erro\" hidden></p>\n<form onsubmit=\"avisar('erro-cep','Digite os 8 números'); focar('cep')\">\n  <label for=\"cep\">CEP</label><br>\n  <input id=\"cep\" aria-describedby=\"erro-cep\" aria-invalid=\"true\" autocomplete=\"postal-code\"><br>\n  <span id=\"erro-cep\" class=\"erro\" hidden></span>\n  <p><button>Continuar</button></p>\n</form>",
+  "css": ".erro { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06c.1",
+  "passa": true,
+  "nome": "Manter conectado",
+  "html": "<h1>Entrar</h1>\n<label for=\"email\">E-mail</label><br>\n<input id=\"email\" autocomplete=\"username\"><br>\n<label for=\"senha\">Senha</label><br>\n<input id=\"senha\" type=\"password\" autocomplete=\"current-password\"><br>\n<p><button>Entrar</button></p>\n<p id=\"tempo\" role=\"alert\">Sua sessão termina em 20 segundos.</p><button onclick=\"estender()\">Manter conectado</button>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06c.1",
+  "passa": true,
+  "nome": "Ficar mais 30 minutos",
+  "html": "<h1>Entrar</h1>\n<label for=\"email\">E-mail</label><br>\n<input id=\"email\" autocomplete=\"username\"><br>\n<label for=\"senha\">Senha</label><br>\n<input id=\"senha\" type=\"password\" autocomplete=\"current-password\"><br>\n<p><button>Entrar</button></p>\n<p id=\"tempo\" role=\"alert\">Sua sessão termina em 20 segundos.</p><button onclick=\"estender()\">Ficar mais 30 minutos</button>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06c.1",
+  "passa": true,
+  "nome": "Renovar sessão",
+  "html": "<h1>Entrar</h1>\n<label for=\"email\">E-mail</label><br>\n<input id=\"email\" autocomplete=\"username\"><br>\n<label for=\"senha\">Senha</label><br>\n<input id=\"senha\" type=\"password\" autocomplete=\"current-password\"><br>\n<p><button>Entrar</button></p>\n<p id=\"tempo\" role=\"alert\">Sua sessão termina em 20 segundos.</p><button onclick=\"estender()\">Renovar a sessão</button>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06c.1",
+  "passa": true,
+  "nome": "Preciso de mais tempo",
+  "html": "<h1>Entrar</h1>\n<label for=\"email\">E-mail</label><br>\n<input id=\"email\" autocomplete=\"username\"><br>\n<label for=\"senha\">Senha</label><br>\n<input id=\"senha\" type=\"password\" autocomplete=\"current-password\"><br>\n<p><button>Entrar</button></p>\n<p id=\"tempo\" role=\"alert\">Sua sessão termina em 20 segundos.</p><button onclick=\"estender()\">Preciso de mais tempo</button>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06c.1",
+  "passa": true,
+  "nome": "role timer+aria-live",
+  "html": "<h1>Entrar</h1>\n<label for=\"email\">E-mail</label><br>\n<input id=\"email\" autocomplete=\"username\"><br>\n<label for=\"senha\">Senha</label><br>\n<input id=\"senha\" type=\"password\" autocomplete=\"current-password\"><br>\n<p><button>Entrar</button></p>\n<p id=\"tempo\" aria-live=\"assertive\">Sua sessão termina em 20 segundos.</p><button onclick=\"estender()\">Continuar</button>",
+  "css": "input { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m06c.2",
+  "passa": true,
+  "nome": "dialog aria-label",
+  "html": "<h1>Endereço da cobrança</h1>\n<form onsubmit=\"abrir('resumo')\">\n  <p>Você informou no passo 1: Rua do Jatobá, 40</p>\n  <label>Rua <input id=\"rua\" value=\"Rua do Jatobá, 40\"></label>\n  <p id=\"erro\" class=\"erro\" hidden></p>\n  <p><button>Revisar</button></p>\n</form><dialog id=\"resumo\" aria-label=\"Resumo\"><p>80 moedas</p><button onclick=\"fechar('resumo')\">Voltar</button><button onclick=\"cobrar()\">Pagar</button></dialog>",
+  "css": "input { padding: 8px; width: 260px; max-width: 100%; border: 1px solid #5d6b80; }\n.erro { color: #b3261e; }"
+ },
+ {
+  "ex": "m06c.2",
+  "passa": true,
+  "nome": "dialog com outro id",
+  "html": "<h1>Endereço da cobrança</h1>\n<form onsubmit=\"abrir('conf')\">\n  <p>Você informou no passo 1: Rua do Jatobá, 40</p>\n  <label>Rua <input id=\"rua\" value=\"Rua do Jatobá, 40\"></label>\n  <p id=\"erro\" class=\"erro\" hidden></p>\n  <p><button>Revisar</button></p>\n</form><dialog id=\"conf\" aria-label=\"Resumo\"><p>80 moedas</p><button onclick=\"fechar('conf')\">Voltar</button><button onclick=\"cobrar()\">Pagar</button></dialog>",
+  "css": "input { padding: 8px; width: 260px; max-width: 100%; border: 1px solid #5d6b80; }\n.erro { color: #b3261e; }"
+ },
+ {
+  "ex": "m06c.2",
+  "passa": false,
+  "nome": "dialog vazio, sem como pagar",
+  "html": "<h1>Endereço da cobrança</h1>\n<form onsubmit=\"abrir('resumo')\">\n  <p>Você informou no passo 1: Rua do Jatobá, 40</p>\n  <label>Rua <input id=\"rua\" value=\"Rua do Jatobá, 40\"></label>\n  <p id=\"erro\" class=\"erro\" hidden></p>\n  <p><button>Revisar</button></p>\n</form><dialog id=\"resumo\"></dialog>",
+  "css": "input { padding: 8px; width: 260px; max-width: 100%; border: 1px solid #5d6b80; }\n.erro { color: #b3261e; }"
+ },
+ {
+  "ex": "m07c.1",
+  "passa": true,
+  "nome": "no-preference",
+  "html": "<div id=\"faixa\" class=\"faixa\">Matrículas abertas!</div>\n<button onclick=\"atributo('faixa', 'class', 'faixa parada')\">Parar a faixa</button><h1>Aula de hoje</h1>\n<video id=\"aula\" controls aria-label=\"Aula sobre frutas\" width=\"300\" height=\"120\"></video>\n<p>Leia o resumo antes da prova.</p>",
+  "css": ".faixa {\n  display: inline-block;\n  background: #f1dc9a;\n  padding: 8px 20px;\n}\n.parada { animation: none; }\n@keyframes vai { to { transform: translateX(120px); } }\nvideo { background: #22324f; max-width: 100%; }\n@media (prefers-reduced-motion: no-preference) { .faixa:not(.parada) { animation: vai 2s infinite alternate; } }"
+ },
+ {
+  "ex": "m07c.1",
+  "passa": true,
+  "nome": "media sem valor",
+  "html": "<div id=\"faixa\" class=\"faixa\">Matrículas abertas!</div>\n<button onclick=\"atributo('faixa', 'class', 'faixa parada')\">Parar a faixa</button><h1>Aula de hoje</h1>\n<video id=\"aula\" controls aria-label=\"Aula sobre frutas\" width=\"300\" height=\"120\"></video>\n<p>Leia o resumo antes da prova.</p>",
+  "css": ".faixa {\n  display: inline-block;\n  background: #f1dc9a;\n  padding: 8px 20px;\n  animation: vai 2s infinite alternate;\n}\n.parada { animation: none; }\n@keyframes vai { to { transform: translateX(120px); } }\nvideo { background: #22324f; max-width: 100%; }\n@media (prefers-reduced-motion) { .faixa { animation: none } }"
+ },
+ {
+  "ex": "m07c.1",
+  "passa": true,
+  "nome": "duração .01ms em *",
+  "html": "<div id=\"faixa\" class=\"faixa\">Matrículas abertas!</div>\n<button onclick=\"atributo('faixa', 'class', 'faixa parada')\">Parar a faixa</button><h1>Aula de hoje</h1>\n<video id=\"aula\" controls aria-label=\"Aula sobre frutas\" width=\"300\" height=\"120\"></video>\n<p>Leia o resumo antes da prova.</p>",
+  "css": ".faixa {\n  display: inline-block;\n  background: #f1dc9a;\n  padding: 8px 20px;\n  animation: vai 2s infinite alternate;\n}\n.parada { animation: none; }\n@keyframes vai { to { transform: translateX(120px); } }\nvideo { background: #22324f; max-width: 100%; }\n@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; animation-iteration-count: 1 !important } }"
+ },
+ {
+  "ex": "m07c.1",
+  "passa": true,
+  "nome": "classe em outra ordem",
+  "html": "<div id=\"faixa\" class=\"faixa\">Matrículas abertas!</div>\n<button onclick=\"atributo('faixa', 'class', 'parada faixa')\">Parar a faixa</button><h1>Aula de hoje</h1>\n<video id=\"aula\" controls aria-label=\"Aula sobre frutas\" width=\"300\" height=\"120\"></video>\n<p>Leia o resumo antes da prova.</p>",
+  "css": ".faixa {\n  display: inline-block;\n  background: #f1dc9a;\n  padding: 8px 20px;\n  animation: vai 2s infinite alternate;\n}\n.parada { animation: none; }\n@keyframes vai { to { transform: translateX(120px); } }\nvideo { background: #22324f; max-width: 100%; }\n@media (prefers-reduced-motion: reduce) { .faixa { animation: none } }"
+ },
+ {
+  "ex": "m07c.1",
+  "passa": true,
+  "nome": "aninhado",
+  "html": "<div id=\"faixa\" class=\"faixa\">Matrículas abertas!</div>\n<button onclick=\"atributo('faixa', 'class', 'faixa parada')\">Parar a faixa</button><h1>Aula de hoje</h1>\n<video id=\"aula\" controls aria-label=\"Aula sobre frutas\" width=\"300\" height=\"120\"></video>\n<p>Leia o resumo antes da prova.</p>",
+  "css": ".faixa {\n  display: inline-block;\n  background: #f1dc9a;\n  padding: 8px 20px;\n  animation: vai 2s infinite alternate;\n  @media (prefers-reduced-motion: reduce) { animation: none; }\n}\n.parada { animation: none; }\n@keyframes vai { to { transform: translateX(120px); } }\nvideo { background: #22324f; max-width: 100%; }"
+ },
+ {
+  "ex": "m07c.1",
+  "passa": true,
+  "nome": "seletor com body na frente",
+  "html": "<div id=\"faixa\" class=\"faixa\">Matrículas abertas!</div>\n<button onclick=\"atributo('faixa', 'class', 'faixa parada')\">Parar a faixa</button><h1>Aula de hoje</h1>\n<video id=\"aula\" controls aria-label=\"Aula sobre frutas\" width=\"300\" height=\"120\"></video>\n<p>Leia o resumo antes da prova.</p>",
+  "css": ".faixa {\n  display: inline-block;\n  background: #f1dc9a;\n  padding: 8px 20px;\n  animation: vai 2s infinite alternate;\n}\n.parada { animation: none; }\n@keyframes vai { to { transform: translateX(120px); } }\nvideo { background: #22324f; max-width: 100%; }\n@media screen and (prefers-reduced-motion: reduce) { div.faixa { animation: none !important } }"
+ },
+ {
+  "ex": "m07c.1",
+  "passa": false,
+  "nome": "@media antes da regra (é sobrescrita)",
+  "html": "<div id=\"faixa\" class=\"faixa\">Matrículas abertas!</div>\n<button onclick=\"atributo('faixa', 'class', 'faixa parada')\">Parar a faixa</button><h1>Aula de hoje</h1>\n<video id=\"aula\" controls aria-label=\"Aula sobre frutas\" width=\"300\" height=\"120\"></video>\n<p>Leia o resumo antes da prova.</p>",
+  "css": "@media (prefers-reduced-motion: reduce) { .faixa { animation: none } }\n.faixa {\n  display: inline-block;\n  background: #f1dc9a;\n  padding: 8px 20px;\n  animation: vai 2s infinite alternate;\n}\n.parada { animation: none; }\n@keyframes vai { to { transform: translateX(120px); } }\nvideo { background: #22324f; max-width: 100%; }"
+ },
+ {
+  "ex": "m08a.1",
+  "passa": true,
+  "nome": "details/summary",
+  "html": "<nav aria-label=\"Principal\">\n  <details class=\"item\">\n    <summary class=\"rot\">Serviços</summary>\n    <ul class=\"sub\">\n      <li><a href=\"#\">Segunda via</a></li>\n      <li><a href=\"#\">Iluminação</a></li>\n    </ul>\n  </details>\n</nav>\n<main><h1>Prefeitura</h1></main>",
+  "css": ""
+ },
+ {
+  "ex": "m08a.1",
+  "passa": true,
+  "nome": "role button + keydown",
+  "html": "<nav aria-label=\"Principal\">\n  <div class=\"item\">\n    <span class=\"rot\" role=\"button\" tabindex=\"0\" aria-expanded=\"false\" onclick=\"alternar(this)\" onkeydown=\"if(event.key==='Enter'||event.key===' ')alternar(this)\">Serviços</span>\n    <ul class=\"sub\" hidden>\n      <li><a href=\"#\">Segunda via</a></li>\n      <li><a href=\"#\">Iluminação</a></li>\n    </ul>\n  </div>\n</nav>\n<main><h1>Prefeitura</h1></main>",
+  "css": ""
+ },
+ {
+  "ex": "m08a.1",
+  "passa": true,
+  "nome": "CSS por aria-expanded (sem hidden)",
+  "html": "<nav aria-label=\"Principal\">\n  <div class=\"item\">\n    <button class=\"rot\" aria-expanded=\"false\" onclick=\"alternar(this)\">Serviços</button>\n    <ul class=\"sub\">\n      <li><a href=\"#\">Segunda via</a></li>\n      <li><a href=\"#\">Iluminação</a></li>\n    </ul>\n  </div>\n</nav>\n<main><h1>Prefeitura</h1></main>",
+  "css": ".sub{display:none}\n[aria-expanded=\"true\"] + .sub{display:block}"
+ },
+ {
+  "ex": "m08a.1",
+  "passa": false,
+  "nome": "aria-expanded sem abrir nada + foco",
+  "html": "<nav aria-label=\"Principal\">\n  <div class=\"item\">\n    <button class=\"rot\" tabindex=\"4\" aria-expanded=\"false\" onclick=\"alternar(this)\">Serviços</button>\n    <ul class=\"sub\" hidden>\n      <li><a href=\"#\">Segunda via</a></li>\n      <li><a href=\"#\">Iluminação</a></li>\n    </ul>\n  </div>\n</nav>\n<main><h1>Prefeitura</h1></main>",
+  "css": ""
+ },
+ {
+  "ex": "m08b.0",
+  "passa": true,
+  "nome": "dialog aria-label",
+  "html": "<main>\n  <h1>Minha conta</h1>\n  <button id=\"ab\" onclick=\"abrir('jan')\">Excluir conta</button>\n  <a href=\"#\">Sair</a>\n</main>\n<dialog id=\"jan\" class=\"jan\" aria-label=\"Excluir a conta?\">\n  <h2 id=\"jt\">Excluir a conta?</h2>\n  <p>Isso não pode ser desfeito.</p>\n  <button onclick=\"fechar('jan')\">Cancelar</button>\n  <button onclick=\"excluir()\">Excluir</button>\n</dialog>",
+  "css": ".jan {\n  border: 2px solid #22324f;\n  background: #fff;\n  padding: 20px;\n}"
+ },
+ {
+  "ex": "m08b.0",
+  "passa": true,
+  "nome": "dialog DIALOG e role alertdialog",
+  "html": "<main>\n  <h1>Minha conta</h1>\n  <button id=\"ab\" onclick=\"abrir('jan')\">Excluir conta</button>\n  <a href=\"#\">Sair</a>\n</main>\n<DIALOG ID='jan' role=\"alertdialog\" aria-labelledby=jt>\n  <h2 id=\"jt\">Excluir a conta?</h2>\n  <p>Isso não pode ser desfeito.</p>\n  <button onclick=\"fechar('jan')\">Cancelar</button>\n  <button onclick=\"excluir()\">Excluir</button>\n</DIALOG>",
+  "css": ".jan {\n  border: 2px solid #22324f;\n  background: #fff;\n  padding: 20px;\n}"
+ },
+ {
+  "ex": "m08c.1",
+  "passa": true,
+  "nome": "output",
+  "html": "<h1>Lanterna de papel</h1>\n<p>R$ 48,00</p>\n<button onclick=\"adicionar()\">Adicionar</button>\n<output id=\"aviso\" class=\"aviso\"></output>",
+  "css": ".aviso { background: #f1dc9a; padding: 8px 14px; margin-top: 12px; }"
+ },
+ {
+  "ex": "m08c.1",
+  "passa": true,
+  "nome": "aria-live polite",
+  "html": "<h1>Lanterna de papel</h1>\n<p>R$ 48,00</p>\n<button onclick=\"adicionar()\">Adicionar</button>\n<div id=\"aviso\" class=\"aviso\" aria-live=\"polite\"></div>",
+  "css": ".aviso { background: #f1dc9a; padding: 8px 14px; margin-top: 12px; }"
+ },
+ {
+  "ex": "m08c.1",
+  "passa": false,
+  "nome": "status display none",
+  "html": "<h1>Lanterna de papel</h1>\n<p>R$ 48,00</p>\n<button onclick=\"adicionar()\">Adicionar</button>\n<div id=\"aviso\" class=\"aviso\" role=\"status\"></div>",
+  "css": ".aviso { display:none;background: #f1dc9a; padding: 8px 14px; margin-top: 12px; }"
+ },
+ {
+  "ex": "m08c.2",
+  "passa": true,
+  "nome": "foco em section com nome",
+  "html": "<main>\n  <section id=\"lista\">\n    <h1>Produtos</h1>\n    <button onclick=\"ver(); focar('produto')\">Ver lanterna</button>\n  </section>\n  <section id=\"produto\" tabindex=\"-1\" aria-labelledby=\"tp\" hidden>\n    <h1 id=\"tp\">Lanterna de papel</h1>\n    <button>Adicionar</button>\n  </section>\n</main>",
+  "css": ""
+ },
+ {
+  "ex": "m08c.2",
+  "passa": false,
+  "nome": "focar antes de mostrar",
+  "html": "<main>\n  <section id=\"lista\">\n    <h1>Produtos</h1>\n    <button onclick=\"focar('tp'); ver()\">Ver lanterna</button>\n  </section>\n  <section id=\"produto\" hidden>\n    <h1 id=\"tp\" tabindex=\"-1\">Lanterna de papel</h1>\n    <button>Adicionar</button>\n  </section>\n</main>",
+  "css": ""
+ },
+ {
+  "ex": "m09b.1",
+  "passa": true,
+  "nome": "Etapa 3/4",
+  "html": "\n<h1>Matrícula (etapa 3/4)</h1>\n<label for=\"cod\">Digite o código mostrado no passo 1</label><br>\n<input id=\"cod\" value=\"482915\">\n<p><button>Próximo</button></p>",
+  "css": ".balao { background: #f1dc9a; padding: 14px; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m09b.1",
+  "passa": true,
+  "nome": "só Passo 3",
+  "html": "\n<h1>Matrícula</h1><h2>Passo 3 de 4</h2>\n<label for=\"cod\">Digite o código mostrado no passo 1</label><br>\n<input id=\"cod\" value=\"482915\">\n<p><button>Próximo</button></p>",
+  "css": ".balao { background: #f1dc9a; padding: 14px; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m09b.1",
+  "passa": false,
+  "nome": "balão aria-hidden + tabindex -1",
+  "html": "<div id=\"balao\" class=\"balao\" aria-hidden=\"true\">Quer receber novidades? <button tabindex=\"-1\" onclick=\"esconder('balao')\">Agora não</button></div>\n<h1>Matrícula, passo 3 de 4</h1>\n<label for=\"cod\">Digite o código mostrado no passo 1</label><br>\n<input id=\"cod\" value=\"482915\">\n<p><button>Próximo</button></p>",
+  "css": ".balao { background: #f1dc9a; padding: 14px; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m10a.1",
+  "passa": true,
+  "nome": "type=number",
+  "html": "<main>\n  <h1>Cesta da semana</h1>\n  <p><img src=\"img/pagina/feira.webp\" width=\"240\" alt=\"Caixas de manga, figo e uva\"></p>\n  <p>Cesta da semana, 30 moedas.</p>\n  <label for=\"q\">Quantidade</label> <input id=\"q\" type=\"number\" min=\"1\" value=\"1\" size=\"3\">\n  <p><button class=\"bt\" onclick=\"reservar()\">Reservar cesta</button></p>\n  <p id=\"av\" role=\"status\"></p>\n</main>",
+  "css": ".bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 20px;\n}\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m10a.1",
+  "passa": true,
+  "nome": "Número de cestas",
+  "html": "<main>\n  <h1>Cesta da semana</h1>\n  <p><img src=\"img/pagina/feira.webp\" width=\"240\" alt=\"Caixas de manga, figo e uva\"></p>\n  <p>Cesta da semana, 30 moedas.</p>\n  <label for=\"q\">Número de cestas</label> <input id=\"q\"  value=\"1\" size=\"3\">\n  <p><button class=\"bt\" onclick=\"reservar()\">Reservar cesta</button></p>\n  <p id=\"av\" role=\"status\"></p>\n</main>",
+  "css": ".bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 20px;\n}\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m10a.1",
+  "passa": true,
+  "nome": "inputmode",
+  "html": "<main>\n  <h1>Cesta da semana</h1>\n  <p><img src=\"img/pagina/feira.webp\" width=\"240\" alt=\"Caixas de manga, figo e uva\"></p>\n  <p>Cesta da semana, 30 moedas.</p>\n  <label for=\"q\">Quantas cestas?</label> <input id=\"q\" inputmode=\"numeric\" value=\"1\" size=\"3\">\n  <p><button class=\"bt\" onclick=\"reservar()\">Reservar cesta</button></p>\n  <p id=\"av\" role=\"status\"></p>\n</main>",
+  "css": ".bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 20px;\n}\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m10a.1",
+  "passa": false,
+  "nome": "tabindex+role sem teclado",
+  "html": "<main>\n  <h1>Cesta da semana</h1>\n  <p><img src=\"img/pagina/feira.webp\" width=\"240\" alt=\"Caixas de manga, figo e uva\"></p>\n  <p>Cesta da semana, 30 moedas.</p>\n  <label for=\"q\">Quantidade</label> <input id=\"q\"  value=\"1\" size=\"3\">\n  <p><span class=\"bt\" role=\"button\" tabindex=\"0\" onclick=\"reservar()\">Reservar cesta</span></p>\n  <p id=\"av\" role=\"status\"></p>\n</main>",
+  "css": ".bt {\n  display: inline-block;\n  background: #22324f;\n  color: #fff;\n  border: 0;\n  padding: 10px 20px;\n}\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "m12b.0",
+  "passa": true,
+  "nome": "h2 no quadro",
+  "html": "<h1>Visitas guiadas</h1>\n<p><img src=\"img/pagina/ponte.webp\" width=\"240\" alt=\"\"></p>\n<p class=\"nota\">A entrada pela ponte está fechada. Desvio pela direita.</p>\n<div class=\"q\">\n  <h2>Horários</h2><p>Quarta, 10h: lotado</p>\n  <p>Sexta, 10h: 4 vagas <a href=\"#\">Reservar sexta</a></p>\n</div>",
+  "css": ".h1 { font-size: 28px; font-weight: 700; }\n.nota { color: #444; }\n.q { max-width: 560px; background: #efe7d6; padding: 12px; }"
+ },
+ {
+  "ex": "m12b.0",
+  "passa": true,
+  "nome": "Agendar visita",
+  "html": "<h1>Visitas guiadas</h1>\n<p><img src=\"img/pagina/ponte.webp\" width=\"240\" alt=\"\"></p>\n<p class=\"nota\">A entrada pela ponte está fechada. Desvio pela direita.</p>\n<div class=\"q\">\n  <p>Quarta, 10h: lotado</p>\n  <p>Sexta, 10h: 4 vagas <a href=\"#\">Agendar visita</a></p>\n</div>",
+  "css": ".h1 { font-size: 28px; font-weight: 700; }\n.nota { color: #444; }\n.q { max-width: 560px; background: #efe7d6; padding: 12px; }"
+ },
+ {
+  "ex": "m12b.0",
+  "passa": true,
+  "nome": "alt descritivo",
+  "html": "<h1>Visitas guiadas</h1>\n<p><img src=\"img/pagina/ponte.webp\" width=\"240\" alt=\"Ponte de pedra fechada por uma corda\"></p>\n<p class=\"nota\">A entrada pela ponte está fechada. Desvio pela direita.</p>\n<div class=\"q\">\n  <p>Quarta, 10h: lotado</p>\n  <p>Sexta, 10h: 4 vagas <a href=\"#\">Marcar sexta</a></p>\n</div>",
+  "css": ".h1 { font-size: 28px; font-weight: 700; }\n.nota { color: #444; }\n.q { max-width: 560px; background: #efe7d6; padding: 12px; }"
+ },
+ {
+  "ex": "m12b.0",
+  "passa": false,
+  "nome": "nota opacity no pai",
+  "html": "<h1>Visitas guiadas</h1>\n<p><img src=\"img/pagina/ponte.webp\" width=\"240\" alt=\"\"></p>\n<div style=\"opacity:.1\"><p class=\"nota\">A entrada pela ponte está fechada. Desvio pela direita.</p></div>\n<div class=\"q\">\n  <p>Quarta, 10h: lotado</p>\n  <p>Sexta, 10h: 4 vagas <a href=\"#\">Marcar sexta</a></p>\n</div>",
+  "css": ".h1 { font-size: 28px; font-weight: 700; }\n.nota { color: #444; }\n.q { max-width: 560px; background: #efe7d6; padding: 12px; }"
+ },
+ {
+  "ex": "m12b.1",
+  "passa": true,
+  "nome": "output + label for",
+  "html": "<h1>Marcar sexta, 10h</h1>\n<form onsubmit=\"marcar()\">\n  <p><label for=\"nome\">Seu nome</label> <input id=\"nome\" autocomplete=\"name\"></p>\n  <p><input type=\"checkbox\" id=\"li\"> <label for=\"li\">Preciso de intérprete de Libras</label></p>\n  <p><button>Marcar visita</button></p>\n</form>\n<output id=\"r\"></output>",
+  "css": "\ninput { padding: 8px; border: 1px solid #5d6b80; }\n.cx { display: inline-block; width: 18px; height: 18px; border: 2px solid #22324f; }\n.ligado { background: #22324f; }"
+ },
+ {
+  "ex": "m12b.1",
+  "passa": true,
+  "nome": "label + placeholder mantido",
+  "html": "<h1>Marcar sexta, 10h</h1>\n<form onsubmit=\"marcar()\">\n  <p><label for=\"nome\">Seu nome</label> <input id=\"nome\" placeholder=\"Ex.: Ana Lima\"></p>\n  <p><label><input type=\"checkbox\"> Preciso de intérprete de Libras</label></p>\n  <p><button>Marcar visita</button></p>\n</form>\n<p id=\"r\" role=\"status\"></p>",
+  "css": "\ninput { padding: 8px; border: 1px solid #5d6b80; }\n.cx { display: inline-block; width: 18px; height: 18px; border: 2px solid #22324f; }\n.ligado { background: #22324f; }"
+ },
+ {
+  "ex": "m12b.1",
+  "passa": false,
+  "nome": "role=checkbox sem teclado",
+  "html": "<h1>Marcar sexta, 10h</h1>\n<form onsubmit=\"marcar()\">\n  <p><label for=\"nome\">Seu nome</label> <input id=\"nome\" autocomplete=\"name\"></p>\n  <p><span class=\"cx\" role=\"checkbox\" aria-checked=\"false\" tabindex=\"0\" aria-label=\"Preciso de intérprete de Libras\" onclick=\"ligar(this)\"></span> Preciso de intérprete de Libras</p>\n  <p><button>Marcar visita</button></p>\n</form>\n<p id=\"r\" role=\"status\"></p>",
+  "css": "\ninput { padding: 8px; border: 1px solid #5d6b80; }\n.cx { display: inline-block; width: 18px; height: 18px; border: 2px solid #22324f; }\n.ligado { background: #22324f; }"
+ },
+ {
+  "ex": "proj.3",
+  "passa": true,
+  "nome": "grid + label envolvendo + search",
+  "html": "<h1>Feira da Gruta</h1>\n<p><label>Buscar banca <input type=\"search\" id=\"q\"></label></p>\n<div class=\"lista\">\n  <div class=\"c\"><h2>Banca da Mel</h2><br>Aberta <a href=\"#\">Ver banca da Mel</a></div>\n  <div class=\"c\"><h2>Banca do Caio</h2><br>Fechada <a href=\"#\">Ver banca do Caio</a></div>\n</div>",
+  "css": ".t { font-size: 28px; font-weight: 700; }\ninput { padding: 8px; border: 1px solid #5d6b80; }\n.lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }\n.c { flex: 1; border: 1px solid #22324f; padding: 12px; }\n.s { display: inline-block; width: 14px; height: 14px; }\n.ab { background: #2c7a3f; }\n.fe { background: #b3261e; }"
+ },
+ {
+  "ex": "proj.3",
+  "passa": true,
+  "nome": "label + placeholder",
+  "html": "<h1>Feira da Gruta</h1>\n<p><label for=\"q\">Buscar banca</label> <input id=\"q\" placeholder=\"Ex.: frutas\"></p>\n<div class=\"lista\">\n  <div class=\"c\"><h2>Banca da Mel</h2><br>Aberta <a href=\"#\">Ver banca da Mel</a></div>\n  <div class=\"c\"><h2>Banca do Caio</h2><br>Fechada <a href=\"#\">Ver banca do Caio</a></div>\n</div>",
+  "css": ".t { font-size: 28px; font-weight: 700; }\ninput { padding: 8px; border: 1px solid #5d6b80; }\n.lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }\n.c { flex: 1; border: 1px solid #22324f; padding: 12px; }\n.s { display: inline-block; width: 14px; height: 14px; }\n.ab { background: #2c7a3f; }\n.fe { background: #b3261e; }"
+ },
+ {
+  "ex": "proj.3",
+  "passa": false,
+  "nome": "link do Caio continua ver",
+  "html": "<h1>Feira da Gruta</h1>\n<p><label>Buscar banca <input id=\"q\"></label></p>\n<div class=\"lista\">\n  <div class=\"c\"><h2>Banca da Mel</h2><br>Aberta <a href=\"#\">Ver banca da Mel</a></div>\n  <div class=\"c\"><h2>Banca do Caio</h2><br>Fechada <a href=\"#\">ver</a></div>\n</div>",
+  "css": ".t { font-size: 28px; font-weight: 700; }\ninput { padding: 8px; border: 1px solid #5d6b80; }\n.lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }\n.c { flex: 1; border: 1px solid #22324f; padding: 12px; }\n.s { display: inline-block; width: 14px; height: 14px; }\n.ab { background: #2c7a3f; }\n.fe { background: #b3261e; }"
+ },
+ {
+  "ex": "proj.3",
+  "passa": false,
+  "nome": "estado só para leitor (cor continua única na tela)",
+  "html": "<h1>Feira da Gruta</h1>\n<p><label>Buscar banca <input id=\"q\"></label></p>\n<div class=\"lista\">\n  <div class=\"c\"><h2>Banca da Mel</h2><br><span class=\"s ab\" role=\"img\" aria-label=\"aberta\"></span> <a href=\"#\">Banca da Mel</a></div>\n  <div class=\"c\"><h2>Banca do Caio</h2><br><span class=\"s fe\" role=\"img\" aria-label=\"fechada\"></span> <a href=\"#\">Banca do Caio</a></div>\n</div>",
+  "css": ".t { font-size: 28px; font-weight: 700; }\ninput { padding: 8px; border: 1px solid #5d6b80; }\n.lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }\n.c { flex: 1; border: 1px solid #22324f; padding: 12px; }\n.s { display: inline-block; width: 14px; height: 14px; }\n.ab { background: #2c7a3f; }\n.fe { background: #b3261e; }"
+ },
+ {
+  "ex": "proj.4",
+  "passa": true,
+  "nome": "select com label",
+  "html": "<h1>Reservar cesta</h1>\n<label for=\"tm\">Tamanho</label> <select id=\"tm\"><option>Pequena</option><option>Grande</option></select>\n<p><label for=\"tel\">Telefone</label><br><input id=\"tel\"></p>\n<button class=\"bt\" onclick=\"reservar()\">Reservar</button>\n<p id=\"ok\" role=\"status\"></p>",
+  "css": "\n.op { display: inline-block; border: 1px solid #22324f; padding: 8px 14px; }\n.ligado { background: #f1dc9a; }\n.bt { display: inline-block; background: #22324f; color: #fff; border: 0; padding: 10px 20px; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "proj.4",
+  "passa": true,
+  "nome": "radiogroup + label for",
+  "html": "<h1>Reservar cesta</h1>\n<div role=\"radiogroup\" aria-labelledby=\"t1\"><p id=\"t1\">Tamanho</p><input type=\"radio\" name=\"t\" id=\"a\"><label for=\"a\">Pequena</label> <input type=\"radio\" name=\"t\" id=\"b\"><label for=\"b\">Grande</label></div>\n<p><label for=\"tel\">Telefone</label><br><input id=\"tel\"></p>\n<button class=\"bt\" onclick=\"reservar()\">Reservar</button>\n<p id=\"ok\" role=\"status\"></p>",
+  "css": "\n.op { display: inline-block; border: 1px solid #22324f; padding: 8px 14px; }\n.ligado { background: #f1dc9a; }\n.bt { display: inline-block; background: #22324f; color: #fff; border: 0; padding: 10px 20px; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "proj.4",
+  "passa": true,
+  "nome": "submit no form + output",
+  "html": "<h1>Reservar cesta</h1>\n<fieldset><legend>Tamanho</legend><label><input type=radio name=t checked>Pequena</label><label><input type=radio name=t>Grande</label></fieldset>\n<p><label for=\"tel\">Telefone</label><br><input id=\"tel\"></p>\n<input type=\"button\" class=\"bt\" value=\"Reservar\" onclick=\"reservar()\">\n<p id=\"ok\" role=\"status\"></p>",
+  "css": "\n.op { display: inline-block; border: 1px solid #22324f; padding: 8px 14px; }\n.ligado { background: #f1dc9a; }\n.bt { display: inline-block; background: #22324f; color: #fff; border: 0; padding: 10px 20px; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "proj.4",
+  "passa": false,
+  "nome": "role=radio sem teclado",
+  "html": "<h1>Reservar cesta</h1>\n<div role=\"radiogroup\" aria-label=\"Tamanho\"><span class=\"op\" role=\"radio\" aria-checked=\"false\" tabindex=\"0\" onclick=\"ligar(this)\">Pequena</span> <span class=\"op\" role=\"radio\" aria-checked=\"false\" tabindex=\"0\" onclick=\"ligar(this)\">Grande</span></div>\n<p><label for=\"tel\">Telefone</label><br><input id=\"tel\"></p>\n<button class=\"bt\" onclick=\"reservar()\">Reservar</button>\n<p id=\"ok\" role=\"status\"></p>",
+  "css": "\n.op { display: inline-block; border: 1px solid #22324f; padding: 8px 14px; }\n.ligado { background: #f1dc9a; }\n.bt { display: inline-block; background: #22324f; color: #fff; border: 0; padding: 10px 20px; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "proj.6",
+  "passa": true,
+  "nome": "Informe os 16 dígitos do cartão",
+  "html": "<h1>Pagamento</h1>\n<p id=\"geral\" class=\"e\"></p>\n<form onsubmit=\"avisar('ect','Informe os 16 dígitos do cartão'); atributo('ct','aria-invalid','true'); focar('ct')\">\n  <p><label for=\"ct\">Número do cartão</label><br><input id=\"ct\" autocomplete=\"cc-number\" aria-describedby=\"ect\"></p>\n  <p id=\"ect\" class=\"e\"></p>\n  <p><button>Pagar 30 moedas</button></p>\n</form>",
+  "css": ".e { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "proj.6",
+  "passa": true,
+  "nome": "Número do cartão incompleto: faltam 2 dígitos",
+  "html": "<h1>Pagamento</h1>\n<p id=\"geral\" class=\"e\"></p>\n<form onsubmit=\"avisar('ect','Número do cartão incompleto: faltam 2 dígitos'); atributo('ct','aria-invalid','true'); focar('ct')\">\n  <p><label for=\"ct\">Número do cartão</label><br><input id=\"ct\" autocomplete=\"cc-number\" aria-describedby=\"ect\"></p>\n  <p id=\"ect\" class=\"e\"></p>\n  <p><button>Pagar 30 moedas</button></p>\n</form>",
+  "css": ".e { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "proj.6",
+  "passa": true,
+  "nome": "Digite o número do cartão, com 16 dígitos",
+  "html": "<h1>Pagamento</h1>\n<p id=\"geral\" class=\"e\"></p>\n<form onsubmit=\"avisar('ect','Digite o número do cartão, com 16 dígitos'); atributo('ct','aria-invalid','true'); focar('ct')\">\n  <p><label for=\"ct\">Número do cartão</label><br><input id=\"ct\" autocomplete=\"cc-number\" aria-describedby=\"ect\"></p>\n  <p id=\"ect\" class=\"e\"></p>\n  <p><button>Pagar 30 moedas</button></p>\n</form>",
+  "css": ".e { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "proj.6",
+  "passa": true,
+  "nome": "Cobrar 30 moedas",
+  "html": "<h1>Pagamento</h1>\n<p id=\"geral\" class=\"e\"></p>\n<form onsubmit=\"avisar('ect','Digite os 16 números do cartão'); atributo('ct','aria-invalid','true'); focar('ct')\">\n  <p><label for=\"ct\">Número do cartão</label><br><input id=\"ct\" autocomplete=\"cc-number\" aria-describedby=\"ect\"></p>\n  <p id=\"ect\" class=\"e\"></p>\n  <p><button>Cobrar 30 moedas</button></p>\n</form>",
+  "css": ".e { color: #b3261e; }\ninput { padding: 8px; border: 1px solid #5d6b80; }"
+ },
+ {
+  "ex": "proj.7",
+  "passa": true,
+  "nome": "apaga a estrela",
+  "html": "<h1>Pagamento feito</h1>\n\n<a href=\"#\">Voltar para a feira</a>\n<p>Mostre o código 7731 na banca da Mel, no sábado.</p>",
+  "css": ".g { font-size: 40px; display: inline-block; margin: 0; animation: gira 1s infinite linear; }\n@keyframes gira { to { transform: rotate(360deg); } }"
+ },
+ {
+  "ex": "proj.7",
+  "passa": true,
+  "nome": "media reduce",
+  "html": "<h1>Pagamento feito</h1>\n<p class=\"g\">★</p>\n<a href=\"#\">Voltar para a feira</a>\n<p>Mostre o código 7731 na banca da Mel, no sábado.</p>",
+  "css": ".g { font-size: 40px; display: inline-block; margin: 0; animation: gira 1s infinite linear; }\n@keyframes gira { to { transform: rotate(360deg); } }\n@media (prefers-reduced-motion: reduce){.g{animation:none}}"
+ },
+ {
+  "ex": "proj.7",
+  "passa": true,
+  "nome": "estrela aria-hidden parada",
+  "html": "<h1>Pagamento feito</h1>\n<p class=\"g\" aria-hidden=\"true\">★</p>\n<a href=\"#\">Voltar para a feira</a>\n<p>Mostre o código 7731 na banca da Mel, no sábado.</p>",
+  "css": ".g { font-size: 40px; display: inline-block; margin: 0; }\n@keyframes gira { to { transform: rotate(360deg); } }"
+ },
+ {
+  "ex": "proj.7",
+  "passa": false,
+  "nome": "não diz quando retirar",
+  "html": "<h1>Pagamento feito</h1>\n<p class=\"g\">★</p>\n<a href=\"#\">Voltar para a feira</a>\n<p>Mostre o código 7731 na banca da Mel.</p>",
+  "css": ".g { font-size: 40px; display: inline-block; margin: 0; }\n@keyframes gira { to { transform: rotate(360deg); } }"
+ }
+]
