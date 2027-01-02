@@ -206,7 +206,7 @@ def aula(m):
     u = f"aulas/{n:02d}/"
     ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": f"{nome}: {m['tema']['pt']}", "url": URL + u, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "learningResourceType": "Aula", "teaches": m["tema"]["pt"], "image": URL + "img/og.jpg",
           "isPartOf": {"@type": "Course", "name": f"Bat.a11y · {TITULO_CURSO}", "url": URL, "description": "Curso gratuito de acessibilidade digital.", "provider": PROV}, "provider": PROV}
-    tit = f"{nome}: {m['tema']['pt'].rstrip('.')} · Bat.a11y"
+    tit = f"{nome} · {m['tema']['pt'].rstrip('.')} · Bat.a11y"
     if len(tit) > 60: tit = f"{nome} · Acessibilidade · Bat.a11y"
     desc = f"Aula grátis, {n} de 12: acessibilidade digital. " + w["missao"]["pt"].replace("**", "")
     saida[u + "index.html"] = cabeca("../../", u, tit, desc[:155], ld, "article") + topo("../../") + f'''<div class="pagina larga">

@@ -5,6 +5,7 @@ export function medidores() {
   if (medidor) return medidor;
   const caixa = document.createElement('div'); caixa.className = 'medidores'; caixa.setAttribute('aria-hidden', 'true'); caixa.inert = true;
   const largo = Pagina.criar(960, ''), estreito = Pagina.criar(320, '');
+  estreito.q.style.height = '256px'; // 1280 × 1024 a 400%
   caixa.append(largo.q, estreito.q); document.body.append(caixa);
   medidor = Promise.all([largo.pronta, estreito.pronta]).then(() => ({ largo, estreito }));
   return medidor;

@@ -28,6 +28,10 @@ export function anunciar(msg) {
   setTimeout(() => { vivo.textContent = msg; }, 50);
 }
 
+// recado que fica na tela até a pessoa fechar
+export function faixa(msg) {
+  document.querySelector('.faixa-recado')?.remove(); const x = h('div', { class: 'faixa-recado' }, h('p', {}, msg), h('button', { type: 'button', class: 'btn', onclick: () => x.remove() }, t('fechar'))); document.body.append(x); anunciar(msg);
+}
 export const limpar = el => {
   el.replaceChildren();
   return { append: (...k) => { el.append(...k.flat(Infinity).filter(x => x != null && x !== false)); return el; } };

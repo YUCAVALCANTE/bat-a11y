@@ -57,8 +57,9 @@ export function carregar() {
 }
 
 function gravar() {
-  try { juntarAparelho(); const x = JSON.stringify(E); localStorage.setItem(CHAVE, x); gravado = x; disponivel = true; } catch { disponivel = false; }
+  try { juntarAparelho(); const x = JSON.stringify(E); localStorage.setItem(CHAVE, x); gravado = x; disponivel = true; } catch { const antes = disponivel; disponivel = false; if (antes) aoFalhar(); }
 }
+let aoFalhar = () => {}; export const quandoNaoGravar = f => { aoFalhar = f; };
 export function salvar() { gravar(); aoSalvar(); }
 export const armazenamentoOk = () => disponivel;
 export const estado = () => E;

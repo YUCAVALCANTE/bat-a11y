@@ -6,6 +6,8 @@ const URLS = ['href', 'src', 'srcset', 'action', 'formaction', 'poster', 'data',
 
 export function sanear(html) {
   const d = new DOMParser().parseFromString(html, 'text/html');
+  // <input name="attributes"> dentro de um <form> esconderia a propriedade do formulário e travaria a conferência
+  for (const n of ['name', 'id']) d.querySelectorAll(`[${n}]`).forEach(e => { const v = e.getAttribute(n); if (v !== 'id' && v in Element.prototype) e.removeAttribute(n); });
   d.querySelectorAll(TIRAR).forEach(e => e.remove());
   d.querySelectorAll('*').forEach(el => {
     for (const a of [...el.attributes]) {
@@ -121,11 +123,11 @@ export class Pagina {
       esconder: x => { const e = id(x); if (e) e.hidden = true; },
       avisar: (x, txt) => { const e = id(x); if (e) { const nasceu = !this.visivel(e) && e.getAttribute('role') !== 'alert'; e.hidden = false; e.textContent = txt; this.log.push({ escreveu: e, nasceu }); } },
       atributo: (x, a, val) => { const e = id(x); if (e && /^(aria-[a-z]+|class|disabled|hidden)$/.test(a)) { e.setAttribute(a, val); mudou(e, 'estado'); } },
-      focar: x => { const e = id(x); if (e && e.matches('a[href], button, input, select, textarea, summary, [tabindex]')) { this.focar(e); this.log.push({ foco: e }); } },
+      focar: x => { const e = id(x); if (e && this.visivel(e) && e.matches('a[href], button, input, select, textarea, summary, [tabindex]')) { this.focar(e); this.log.push({ foco: e }); } },
       alternar: x => {
-        const e = id(x); if (!e) return; const alvo = this.doc.getElementById(e.getAttribute('aria-controls')) || e.nextElementSibling;
+        const e = id(x); if (!e) return; const alvo = this.doc.getElementById(e.getAttribute('aria-controls')) || e.nextElementSibling, antes = alvo && this.visivel(alvo);
         if (e.hasAttribute('aria-expanded')) { e.setAttribute('aria-expanded', String(e.getAttribute('aria-expanded') !== 'true')); mudou(e, 'estado'); }
-        if (alvo) alvo.hidden = !alvo.hidden;
+        if (alvo && this.visivel(alvo) === antes) alvo.hidden = antes; // o CSS da pessoa pode já ter aberto pelo aria-expanded
       },
       ligar: x => { const e = id(x); for (const a of ['aria-pressed', 'aria-checked']) if (e?.hasAttribute(a)) { e.setAttribute(a, String(e.getAttribute(a) !== 'true')); mudou(e, 'estado'); } e?.classList.toggle('ligado'); },
       abrir: x => { // um <dialog> aberto como janela modal leva o foco, prende o Tab e fecha com Escape; uma <div> só aparece

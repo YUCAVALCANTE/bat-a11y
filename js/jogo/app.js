@@ -1,7 +1,7 @@
 // Bat.a11y: abertura do jogo, rotas e telas (os quatro salões da gruta, caderno, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado  #/oficina  #/morcego  #/leitores  #/fontes
 import { t, tx, L, getLang, setLang, idiomaInicial, nomeMundo, NOME_MUNDO } from './i18n.js';
-import { h, rico, fala, anunciar, limpar, rodape, cena, bicho } from './ui.js';
+import { h, rico, fala, anunciar, faixa, limpar, rodape, cena, bicho } from './ui.js';
 import * as E from './estado.js';
 import { batVivo } from './mascote.js';
 import { icone } from './icones.js';
@@ -219,7 +219,7 @@ async function iniciar() {
   addEventListener('hashchange', rota);
   iniciarMetricas();
   rota();
-  if (!E.armazenamentoOk()) anunciar(t('semArmazenamento'));
+  E.quandoNaoGravar(() => faixa(t('semArmazenamento'))); if (!E.armazenamentoOk()) faixa(t('semArmazenamento'));
   const aoMudarConta = () => { if (!document.body.classList.contains('em-foco')) rota(); else montarTopo(); };
   // Chegou progresso da conta ou de outra aba: a tela não é refeita por baixo de quem está respondendo, escrevendo ou navegando nela.
   let quem = usuario()?.id;

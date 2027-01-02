@@ -26,7 +26,7 @@ jobs:
       - name: Sintaxe do JavaScript
         run: for f in js/*.js js/jogo/*.js js/passagens/*.js testes/*.mjs; do node --experimental-default-type=module --check "$f"; done
       - name: Manifest, ruleset e conteúdo são JSON válido
-        run: for f in manifest.webmanifest docs/github/ruleset-bat-a11y.json conteudo/jogo.json conteudo/site.json; do python3 -m json.tool "$f" > /dev/null; done
+        run: for f in manifest.webmanifest docs/github/ruleset-bat-a11y.json conteudo/jogo.json conteudo/site.json testes/solucoes.json; do python3 -m json.tool "$f" > /dev/null; done
       - name: Tabela, código e certificado iguais aos do esquema.sql
         run: node testes/esquema.mjs
       - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
@@ -41,6 +41,8 @@ jobs:
           sleep 1
           node ferramentas/conferir_exercicios.mjs http://localhost:8765/
           node testes/leitura.mjs http://localhost:8765/
+          node testes/solucoes.mjs http://localhost:8765/
+          node testes/rascunhos.mjs http://localhost:8765/
           for i in 1 2 3; do node testes/jogo.mjs http://localhost:8765/ $i/3 & p="$p $!"; done; for x in $p; do wait $x; done
           node testes/conta.mjs http://localhost:8765/
           node testes/aparelhos.mjs http://localhost:8765/

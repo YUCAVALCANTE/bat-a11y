@@ -28,19 +28,20 @@ export function telaProjeto(C, raiz) {
     return Array.isArray(g?.e) && Array.isArray(g.fila) && g.fila.length && g.e.length && g.fila.every(k => P.decisoes[k]) && P.decisoes.every((_, k) => g.fila.includes(k) || serve(g.e[k], k)) ? g : null; };
   let fila = []; // os passos que faltam: os dez, ou só os que voltaram do parecer
   const todos = () => P.decisoes.map((_, k) => k), guardar = () => guardarRascunho('projeto', fila.length ? { e: escolhas, fila } : null);
+  const apagar = () => { guardarRascunho('projeto', null); P.decisoes.forEach((_, k) => guardarRascunho(`projeto.${k}`, null)); };
   const foco = () => { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); };
   function abertura() {
     F.progresso(0, { atual: 0, total: N });
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, tx(P.titulo)), fala('bat', rico(P.cenario)),
       h('section', { class: 'ideia' }, h('h2', {}, L('Como funciona', 'How it works')), ricoBlocos(P.como), h('ol', { class: 'pf-passos' }, P.decisoes.map(d => h('li', {}, tx(d.tema), d.lab ? h('small', {}, BANCADA()) : null)))));
     dizer(L('Hoje a gruta é sua. Eu só pergunto: dá para terminar a tarefa?', 'Today the cave is yours. I\'ll only ask: can you finish the task?')); G.reagir('feliz');
-    const g = guardado(), zero = () => { guardarRascunho('projeto', null); escolhas.length = 0; fila = todos(); passo(); };
+    const g = guardado(), zero = () => { apagar(); escolhas.length = 0; fila = todos(); passo(); };
     limpar(F.botoes).append(E.estado().missoes['projeto-final']?.concluida ? h('button', { type: 'button', class: 'btn vazado', onclick: pagina }, L('Montar o relatório', 'Build the report')) : null, g ? h('button', { type: 'button', class: 'btn vazado', onclick: zero }, L('Começar de novo', 'Start over')) : null,
       h('button', { type: 'button', class: 'btn tinta', onclick: g ? () => { escolhas.splice(0, escolhas.length, ...g.e); fila = g.fila; passo(); } : zero }, g ? L(`Continuar do passo ${g.fila[0] + 1}`, `Continue from step ${g.fila[0] + 1}`) : L('Começar o projeto', 'Start the project'))); foco();
   }
   function passo() {
     const i = fila[0]; F.progresso((N - fila.length) / N, { atual: i + 1, total: N }); F.pedirConfirmacao(true); G.reagir(null);
-    const d = P.decisoes[i], x = montarExercicio(d.lab || { tipo: 'escolha', enunciado: d.enunciado, opcoes: d.opcoes });
+    const d = P.decisoes[i], gav = `projeto.${i}`, x = montarExercicio(d.lab ? { ...d.lab, rascunho: { ler: () => lerRascunho(gav), guardar: v => guardarRascunho(gav, v) } } : { tipo: 'escolha', enunciado: d.enunciado, opcoes: d.opcoes });
     const aviso = h('p', { class: 'retorno aviso', hidden: true, role: 'status' });
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('projeto')} · ${tx(d.tema)}`), rico(d.enunciado, 'h1', { tabindex: '-1' }), (d.contexto || []).map(contexto), x.el, aviso);
     x.el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=text]')) { e.preventDefault(); F.botoes.querySelector('.tinta').click(); } });
@@ -48,6 +49,7 @@ export function telaProjeto(C, raiz) {
     limpar(F.botoes).append(d.lab ? x.recomecar : null, h('button', { type: 'button', class: 'btn tinta', onclick: async e => {
       const bt = e.currentTarget; bt.disabled = true; let r; try { r = await x.conferir(); } finally { bt.disabled = false; } if (!x.el.isConnected) return;
       if (r.vazio) { aviso.hidden = false; aviso.textContent = r.vazio; anunciar(r.vazio); return; }
+      if (r.ok) guardarRascunho(gav, null); // o que voltou do parecer reabre como a pessoa deixou
       escolhas[i] = d.lab ? { ok: !!r.ok } : [...F.corpo.querySelectorAll('input[type=radio]')].findIndex(y => y.checked);
       fila = fila.slice(1); guardar(); fila.length ? passo() : parecer();
     } }, L('Registrar', 'Record'))); foco();
@@ -68,7 +70,7 @@ export function telaProjeto(C, raiz) {
       h('ul', { class: 'rubrica' }, Object.keys(D).map(dim => { const ds = P.decisoes.map((d, k) => [d, k]).filter(([d]) => d.dimensao === dim); return h('li', {}, h('span', {}, D[dim]), h('b', {}, `${ds.reduce((s, [d, k]) => s + pts(d, k), 0)}/${ds.reduce((s, [d]) => s + max(d), 0)}`)); })),
       h('ol', { class: 'parecer' }, P.decisoes.map((d, k) => { const p = pts(d, k), m = max(d); return h('li', { class: p === m ? 'cheio' : 'parcial' }, h('p', { class: 'par-tit' }, h('b', {}, tx(d.tema)), h('span', {}, `${p === m ? '✓ ' : ''}${p}/${m}`)), rico(d.lab ? (p === m ? d.porque_ok : d.porque_nao) : d.opcoes[escolhas[k]].porque)); })));
     dizer(ok ? L('Todo mundo termina as três tarefas. Agora monte o relatório, com o que ficou sem testar.', 'Everyone finishes all three tasks. Now build the report, including what wasn\'t tested.') : L('Leia o parecer e refaça só os passos que voltaram. Vale a melhor nota.', 'Read the verdict and redo just the steps that came back. Your best score counts.'));
-    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn vazado', onclick: () => { guardarRascunho('projeto', null); escolhas.length = 0; abertura(); } }, L('Refazer tudo', 'Redo everything')),
+    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn vazado', onclick: () => { apagar(); escolhas.length = 0; abertura(); } }, L('Refazer tudo', 'Redo everything')),
       voltam.length ? h('button', { type: 'button', class: ok ? 'btn vazado' : 'btn tinta', onclick: () => { fila = voltam; guardar(); passo(); } }, voltam.length === 1 ? L(`Refazer só o passo ${voltam[0] + 1}`, `Redo just step ${voltam[0] + 1}`) : L(`Refazer só os ${voltam.length} que faltaram`, `Redo just the ${voltam.length} that fell short`)) : null, ok ? h('button', { type: 'button', class: 'btn tinta', onclick: pagina }, L('Montar o relatório', 'Build the report')) : null);
     foco(); anunciar(F.corpo.querySelector('h1').textContent);
   }

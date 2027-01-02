@@ -72,9 +72,9 @@ def ve(t, cuida=False, porque=None, **m): return _meta("visual", t, cuida, porqu
 def tec(t, cuida=False, porque=None, **m): return _meta("teclado", t, cuida, porque, **m)
 def lei(t, cuida=False, porque=None, **m): return _meta("leitura", t, cuida, porque, **m)
 def amp(t, cuida=False, porque=None, **m): return _meta("ampliada", t, cuida, porque, **m)
-def alvo(papel, nome=None, rot=None, em=None):
+def alvo(papel, nome=None, rot=None, em=None, rotulo=False):
     """Um elemento pelo que ele é para quem navega: papel e nome (expressão regular, com [[pt|en]])."""
-    return {"papel": papel, **({"nome": B(nome)} if nome else {}), **({"rot": rot} if rot else {}), **({"em": em} if em else {})}
+    return {"papel": papel, **({"nome": B(nome)} if nome else {}), **({"rot": rot} if rot else {}), **({"em": em} if em else {}), **({"rotulo": True} if rotulo else {})}
 def corrigir(enunciado, html, css, trocas, metas, explica, pistas, acoes=None, comeca="visual", palavras=None, sem_css=False, contexto=None, apoio=None):
     """A solução é o conjunto das trocas certas; quem escreve código passa pelas mesmas metas."""
     assert any(t["certa"] for t in trocas) and any(not t["certa"] for t in trocas), enunciado

@@ -1,7 +1,7 @@
 // Bat.a11y: uma missão inteira em tela focada.
 // Abertura (o caso e a ideia) → etapas → situação nova (transferência) → regra para o caderno → resultado e próxima missão.
 import { t, tx, L, nomeMundo } from './i18n.js';
-import { h, rico, ricoBlocos, fala, anunciar, limpar, cena, bicho } from './ui.js';
+import { h, rico, ricoBlocos, fala, anunciar, faixa, limpar, cena, bicho } from './ui.js';
 import * as E from './estado.js';
 import { lerRascunho, guardarRascunho } from './rascunho.js';
 import { abrirFoco } from './foco.js';
@@ -21,11 +21,11 @@ const FALAS_OK = [
 
 export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
-  if (!mi || !liberada(C, id)) { location.hash = '#/'; return; }
+  if (!mi || !liberada(C, id)) { location.hash = '#/'; if (mi) faixa(L(`“${tx(mi.titulo)}” abre quando a missão anterior terminar.`, `“${tx(mi.titulo)}” opens once the previous mission is done.`)); return; }
   const mundo = C.mundos[mi.mundo - 1], nn = String(mundo.numero).padStart(2, '0');
   const reg = E.missao(id);
   const passos = ['abertura', ...mi.etapas.map((_, i) => i), 'transf', 'regra'], total = passos.length;
-  let passo = Math.min(reg.passo || 0, total - 1), xpGanho = 0;
+  let passo = Number.isInteger(reg.passo) ? Math.max(0, Math.min(reg.passo, total - 1)) : 0, xpGanho = 0;
   const retomou = passo > 0, ganhasAntes = idsGanhas(C, E.estado());
   const F = abrirFoco(raiz, { fechar: `#/mundo/${mundo.numero}` });
   const G = guia(limpar, rico), dizer = G.dizer, reagir = G.reagir;

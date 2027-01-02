@@ -4,7 +4,7 @@
 //   escrever   texto livre, conferido por sinais simples, com a lista do que falta
 //   orcamento  o que consertar primeiro com as horas que existem
 //   contraste  acertar cores pelo número, sem depender de enxergar a diferença
-import { tx, L } from './i18n.js';
+import { tx, L, getLang } from './i18n.js';
 import { h, rico, limpar, numeroBR, anunciar } from './ui.js';
 import { criarEditor } from './editor.js';
 import { visor, PASSAGENS } from '../passagens/visor.js';
@@ -17,6 +17,7 @@ let serie = 0;
 const id = p => `${p}t-${++serie}`;
 const oculto = s => h('span', { class: 'visualmente-oculto' }, s);
 
+function lerGaveta(ex) { try { const g = JSON.parse(ex.rascunho?.ler() || 'null'); return g && typeof g === 'object' ? g : {}; } catch { return {}; } }
 // aplica as mudanças prontas escolhidas, na ordem em que aparecem
 export function aplicar(ex, quais, lg) {
   const v = o => (o == null ? '' : typeof o === 'string' ? o : lg ? o[lg] : tx(o)); let html = v(ex.html), css = v(ex.css);
@@ -26,28 +27,29 @@ export function aplicar(ex, quais, lg) {
 
 function corrigir(ex) {
   const acoes = Object.fromEntries(Object.entries(ex.acoes || {}).map(([k, v]) => [k, tx(v)])), inicial = { html: tx(ex.html), css: tx(ex.css) || '' };
-  const guardado = (() => { try { return JSON.parse(ex.rascunho?.ler() || 'null'); } catch { return null; } })();
+  const lg = getLang(), gaveta = lerGaveta(ex), guardado = gaveta[lg]; // o código de cada idioma e as caixas marcadas ficam em separado
   let modo = E.estado().ajustes.semCodigo ? 'mudancas' : 'codigo', travado = false;
   const v = visor({ ...inicial, acoes: ex.acoes }, { inicial: ex.comeca || 'visual', palavras: ex.palavras });
   const agora = () => (modo === 'codigo' ? { html: eH.valor, css: eC ? eC.valor : inicial.css } : aplicar(ex, marcadas()));
-  let espera; const mudou = () => { clearTimeout(espera); espera = setTimeout(() => { const a = agora(); v.montar({ ...a, acoes: ex.acoes }); ex.rascunho?.guardar(a.html === inicial.html && a.css === inicial.css ? null : JSON.stringify(a)); }, 350); lista.classList.add('velha'); };
+  const guardarTudo = () => { const c = { html: eH.valor, css: eC ? eC.valor : '' }; if (c.html === inicial.html && c.css === (eC ? inicial.css : '')) delete gaveta[lg]; else gaveta[lg] = c; gaveta.caixas = marcadas(); if (!gaveta.caixas.length) delete gaveta.caixas; ex.rascunho?.guardar(Object.keys(gaveta).length ? JSON.stringify(gaveta) : null); };
+  let espera; const mudou = () => { clearTimeout(espera); espera = setTimeout(() => { const a = agora(); v.montar({ ...a, acoes: ex.acoes }); guardarTudo(); }, 350); lista.classList.add('velha'); };
   const eH = criarEditor({ codigo: guardado?.html ?? inicial.html, rotulo: 'HTML', aoMudar: mudou }), eC = ex.semCss ? null : criarEditor({ codigo: guardado?.css ?? inicial.css, rotulo: 'CSS', lingua: 'CSS', aoMudar: mudou });
-  const caixas = ex.trocas.map(() => h('input', { type: 'checkbox', id: id('mu'), onchange: mudou }));
+  const caixas = ex.trocas.map(() => h('input', { type: 'checkbox', id: id('mu'), onchange: mudou })); (gaveta.caixas || []).forEach(i => { if (caixas[i]) caixas[i].checked = true; });
   const marcadas = () => caixas.map((c, i) => (c.checked ? i : -1)).filter(i => i >= 0);
   const painelCodigo = h('div', { class: 'cr-codigo' }, h('div', { class: 'quadro q-editor' }, h('p', { class: 'q-tit' }, 'HTML'), eH.el), eC ? h('div', { class: 'quadro q-editor' }, h('p', { class: 'q-tit' }, 'CSS'), eC.el) : null);
   const painelMud = h('fieldset', { class: 'cr-mudancas' }, h('legend', {}, L('Quais mudanças você faria?', 'Which changes would you make?')), ex.trocas.map((m, i) => h('div', { class: 'cr-op' }, caixas[i], h('label', { for: caixas[i].id }, rico(m.t, 'span')))));
   const troca = h('div', { class: 'seg cr-modo', role: 'group', 'aria-label': L('Como responder', 'How to answer') }, [['codigo', L('Escrever o código', 'Write the code')], ['mudancas', L('Responder sem código', 'Answer without code')]].map(([k, r]) => h('button', { type: 'button', 'data-k': k, onclick: () => { if (travado) return; modo = k; E.ajustar('semCodigo', k === 'mudancas'); pintar(); mudou(); } }, r)));
   const pintar = () => { painelCodigo.hidden = modo !== 'codigo'; painelMud.hidden = modo === 'codigo'; troca.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === modo))); };
   const lista = h('ul', { class: 'cr-metas' }), rotMeta = m => [h('b', {}, `${PASSAGENS[m.p]()}: `), rico(m.t, 'span')];
-  const pintarMetas = rs => limpar(lista).append(ex.metas.map((m, i) => { const r = rs?.[i]; return h('li', { class: r ? (r.ok ? 'passou' : 'nao') : '' }, h('span', { class: 'vr-m', 'aria-hidden': 'true' }, r ? (r.ok ? '✓' : '✕') : '·'), h('span', {}, r ? oculto(r.ok ? L('Passa. ', 'Passes. ') : L('Não passa. ', 'Fails. ')) : null, rotMeta(m), r && !r.ok && r.porque ? h('small', {}, r.porque) : null)); }));
-  pintar(); pintarMetas(); if (guardado) mudou(); medidores();
+  const pintarMetas = rs => limpar(lista).append(ex.metas.map((m, i) => { const r = rs?.[i]; return h('li', { class: r ? (r.ok ? 'passou' : 'nao') : '' }, h('span', { class: 'vr-m', 'aria-hidden': 'true' }, r ? (r.ok ? '✓' : '✕') : '·'), h('span', {}, r ? oculto(r.ok ? L('Passa. ', 'Passes. ') : L('Não passa. ', 'Fails. ')) : null, rotMeta(m), r && !r.ok && r.porque ? h('small', {}, r.porque) : null)); }), (rs || []).filter(r => r.extra).map(r => h('li', { class: 'nao' }, h('span', { class: 'vr-m', 'aria-hidden': 'true' }, '✕'), h('span', {}, oculto(L('Não passa. ', 'Fails. ')), rotMeta(r.m), h('small', {}, r.porque)))));
+  pintar(); pintarMetas(); if (guardado || gaveta.caixas) mudou(); medidores();
   return {
     el: h('div', { class: 'corrigir' }, v.el, h('div', { class: 'cr-alvo' }, h('p', { class: 'q-tit' }, L('O que precisa funcionar', 'What has to work')), lista), troca, painelCodigo, painelMud),
     focar: () => (modo === 'codigo' ? eH.area : caixas[0]), valores: agora,
-    recomecar: h('button', { type: 'button', class: 'btn vazado', onclick: () => { if (travado) return; eH.valor = inicial.html; if (eC) eC.valor = inicial.css; caixas.forEach(c => { c.checked = false; }); ex.rascunho?.guardar(null); pintarMetas(); mudou(); } }, L('Recomeçar', 'Start over')),
+    recomecar: h('button', { type: 'button', class: 'btn vazado', onclick: () => { if (travado) return; eH.valor = inicial.html; if (eC) eC.valor = inicial.css; caixas.forEach(c => { c.checked = false; }); pintarMetas(); mudou(); } }, L('Recomeçar', 'Start over')),
     async conferir() {
       const a = agora(); if (a.html === inicial.html && a.css === inicial.css) return { vazio: modo === 'codigo' ? L('A página ainda está como chegou. Mude o código e confira.', 'The page is still as it arrived. Change the code, then check.') : L('Escolha pelo menos uma mudança.', 'Choose at least one change.') };
-      const q = await medidores(), rs = conferirMetas(ex.metas, { ...a, acoes, lang: document.documentElement.lang }, q); pintarMetas(rs); lista.classList.remove('velha'); v.montar({ ...a, acoes: ex.acoes });
+      let rs; try { rs = conferirMetas(ex.metas, { ...a, acoes, lang: document.documentElement.lang }, await medidores()); } catch (e) { console.warn(e); return { vazio: L('O jogo não conseguiu montar essa página. Confira se alguma tag ficou aberta.', 'The game couldn\'t build that page. Check whether a tag was left open.') }; } pintarMetas(rs); lista.classList.remove('velha'); v.montar({ ...a, acoes: ex.acoes });
       const ruins = rs.filter(r => !r.ok); if (!ruins.length) return { ok: true, detalhe: modo };
       const efeito = ruins.filter(r => r.m.cuida), r = efeito[0] || ruins[0], errada = modo === 'mudancas' ? marcadas().map(i => ex.trocas[i]).find(m => m.porque) : null;
       return { ok: false, quase: ruins.length === 1, porque: errada?.porque || r.m.porque || null, detalhe: `${modo} ${ruins.length}`,
@@ -74,11 +76,13 @@ function campos(ex) {
 }
 
 function escrever(ex) {
-  const cs = ex.campos.map(c => ({ c, i: id('es') })), els = cs.map(({ c, i }) => { const a = h('textarea', { id: i, rows: c.linhas || 2, maxlength: 600, class: 'es-campo' }); if (ex.rascunho?.ler()) try { a.value = JSON.parse(ex.rascunho.ler())[i] || ''; } catch { /* nada */ } return { a, el: h('div', { class: 'es-item' }, h('label', { for: i }, rico(c.rot, 'span')), a, h('ul', { class: 'cr-metas' })) }; });
+  const lg = getLang(), gaveta = lerGaveta(ex), cs = ex.campos.map(c => ({ c, i: id('es') })), els = cs.map(({ c, i }) => { const a = h('textarea', { id: i, rows: c.linhas || 2, maxlength: 600, class: 'es-campo' }); return { a, el: h('div', { class: 'es-item' }, h('label', { for: i }, rico(c.rot, 'span')), a, h('ul', { class: 'cr-metas' })) }; });
+  els.forEach((e, k) => { e.a.value = gaveta[lg]?.[k] || ''; e.a.addEventListener('input', () => { gaveta[lg] = els.map(x => x.a.value); ex.rascunho?.guardar(JSON.stringify(gaveta)); }); });
   return {
     el: h('div', { class: 'escrever' }, els.map(e => e.el)), focar: () => els[0].a,
     conferir() {
       if (els.some(e => e.a.value.trim().length < 3)) return { vazio: L('Escreva em todos os campos.', 'Write something in every field.') };
+      if (els.some(e => e.a.value.trim().split(/\s+/).length < 4)) return { vazio: L('Escreva uma frase completa em cada campo.', 'Write a full sentence in each field.') };
       let falta = 0, pq = null; els.forEach((e, k) => { const txt = e.a.value.trim(), ul = e.el.querySelector('ul'); limpar(ul).append(cs[k].c.provas.map(p => { const ok = (!p.tem || new RegExp(tx(p.tem), 'i').test(txt)) && (!p.sem || !new RegExp(tx(p.sem), 'i').test(txt)) && (!p.max || txt.length <= p.max) && (!p.min || txt.length >= p.min); if (!ok) { falta++; pq ||= p.porque; } return h('li', { class: ok ? 'passou' : 'nao' }, h('span', { class: 'vr-m', 'aria-hidden': 'true' }, ok ? '✓' : '✕'), h('span', {}, oculto(ok ? L('Tem. ', 'Has it. ') : L('Falta. ', 'Missing. ')), rico(p.t, 'span'))); })); });
       return falta ? { ok: false, quase: falta === 1, porque: pq, msg: L('O jogo procura só sinais no texto. Se o seu já diz isso com outras palavras, use também uma palavra da lista.', 'The game only looks for signs in the text. If yours already says it differently, use a word from the list as well.'), detalhe: `escrever ${falta}` } : { ok: true };
     },

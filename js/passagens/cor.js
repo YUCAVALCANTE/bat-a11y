@@ -36,6 +36,7 @@ export function fundoDe(el) {
 export function contrasteDe(el) {
   const cs = el.ownerDocument.defaultView.getComputedStyle(el), b = fundoDe(el); if (!b) return null;
   const t = ler(cs.color); if (!t) return null;
-  const op = +cs.opacity; return razao(sobre([t[0], t[1], t[2], t[3] * (op < 1 ? op : 1)], b), b);
+  let op = 1; for (let n = el; n && n.nodeType === 1; n = n.parentElement) op *= +n.ownerDocument.defaultView.getComputedStyle(n).opacity;
+  return razao(sobre([t[0], t[1], t[2], t[3] * op], b), b);
 }
 export function grande(el) { const cs = el.ownerDocument.defaultView.getComputedStyle(el), px = parseFloat(cs.fontSize); return px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700); }

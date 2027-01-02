@@ -177,7 +177,7 @@ const TIPOS = {
       el: h('p', { class: 'num-linha' }, h('label', { for: id }, tx(ex.rotulo) || L('Sua resposta', 'Your answer')), h('span', { class: 'num-caixa' }, inp, ex.unidade ? h('span', { class: 'num-un' }, tx(ex.unidade)) : null)),
       focar: () => inp,
       conferir() {
-        let bruto = inp.value.replace(/\s/g, '').replace('%', '');
+        let bruto = inp.value.replace(/\s/g, '').replace(/(?<=\d)(%|×|x|[a-zà-ú]+)$/i, ''); // “384 px”, “3 ×” e “50%” valem como número
         if (/^-?\d{1,3}([.,]\d{3})+$/.test(bruto) && Math.abs(ex.resposta) >= 1000) bruto = bruto.replace(/[.,]/g, ''); // 25.088 ou 25,088 = vinte e cinco mil
         const v = /^[-+]?(\d+([.,]\d*)?|[.,]\d+)$/.test(bruto) ? parseFloat(bruto.replace(',', '.')) : NaN; // “300abc” e “1/2” não são um número pronto
         if (!isFinite(v)) return { vazio: t('digiteNumero') };
