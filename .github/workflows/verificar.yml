@@ -1,4 +1,4 @@
-# Confere se o index.html está em dia com conteudo/ e roda a auditoria de acessibilidade (axe-core,
+# Confere se as páginas estão em dia com o conteúdo e roda a auditoria de acessibilidade (axe-core,
 # WCAG 2.2 AA) no computador, no celular e em 320 px. Detalhes em ACESSIBILIDADE.md.
 name: Verificar site
 on:
@@ -8,14 +8,14 @@ on:
 permissions:
   contents: read
 jobs:
-  conteudo:
+  paginas:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 scripts/gerar.py --conferir
+      - run: python3 ferramentas/gerar_conteudo.py --conferir && python3 ferramentas/gerar_paginas.py --conferir
   acessibilidade:
     runs-on: ubuntu-latest
     steps:
