@@ -17,6 +17,7 @@ import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 const DIM = () => ({ tarefas: L('Tarefas concluídas', 'Tasks finished'), achados: L('Barreiras e evidência', 'Barriers and evidence'), consertos: L('Consertos', 'Fixes'), relato: L('Relato e limites', 'Report and limits') });
 const BANCADA = () => L('na página', 'hands-on');
 
+const XP_PROJETO = 150;
 export function telaProjeto(C, raiz) {
   const P = C.projeto, N = P.decisoes.length;
   if (totalFeitas(C) < C.ordem.length) { fechado(C, raiz); return; }
@@ -55,17 +56,19 @@ export function telaProjeto(C, raiz) {
     } }, L('Registrar', 'Record'))); foco();
   }
   function parecer() {
-    F.progresso(1, { atual: N, total: N, fim: true, concluido: L('Gruta reaberta', 'Cave reopened') }); F.pedirConfirmacao(false);
+    F.progresso(1, { atual: N, total: N, fim: true, concluido: L('Parecer', 'Verdict') }); F.pedirConfirmacao(false);
     const max = d => d.pontos || Math.max(...d.opcoes.map(o => o.pontos)), pts = (d, k) => (d.lab ? (escolhas[k].ok ? d.pontos : 0) : d.opcoes[escolhas[k]].pontos);
     const nota = P.decisoes.reduce((s, d, k) => s + pts(d, k), 0), essenciais = P.decisoes.every((d, k) => !d.essencial || pts(d, k) === max(d)), ok = nota >= P.minimo && essenciais;
+    const estreia = ok && !E.estado().missoes['projeto-final']?.concluida;
     ev('resposta', { licao: 'projeto-final', acertou: ok, detalhe: `nota ${nota}` });
-    if (ok) { const m = E.missao('projeto-final'); m.nota = Math.max(m.nota || 0, nota); E.concluirMissao('projeto-final'); E.registrarAtividade(); E.salvar(); som.fim(); }
+    if (ok) F.progresso(1, { atual: N, total: N, fim: true, concluido: L('Gruta reaberta', 'Cave reopened') });
+    if (ok) { const m = E.missao('projeto-final'); if (!m.concluida) E.ganharXp(XP_PROJETO); m.nota = Math.max(m.nota || 0, nota); E.concluirMissao('projeto-final'); E.registrarAtividade(); E.salvar(); som.fim(); }
     const voltam = P.decisoes.map((d, k) => k).filter(k => pts(P.decisoes[k], k) < max(P.decisoes[k]));
     if (!ok) guardarRascunho('projeto', { e: escolhas, fila: voltam }); // quem sai daqui também pode voltar só ao que faltou
     G.reagir(ok ? 'feliz' : 'preocupa');
     const novas = novasDesde(C, E.estado(), antes), D = DIM(); antes = idsGanhas(C, E.estado());
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, ok ? L('A gruta está aberta!', 'The cave is open!') : L('Quase: ainda há uma porta encostada', 'Almost: one door is still ajar')),
-      h('p', { class: 'fim-xp' }, L(`Nota: ${nota} de 100 (mínimo ${P.minimo})`, `Score: ${nota} out of 100 (minimum ${P.minimo})`)),
+      h('p', { class: 'fim-xp' }, L(`Nota: ${nota} de 100 (mínimo ${P.minimo})`, `Score: ${nota} out of 100 (minimum ${P.minimo})`), estreia ? h('small', {}, ` +${XP_PROJETO} XP`) : null),
       essenciais ? null : h('p', { class: 'retorno aviso' }, L('Um dos passos essenciais ficou com problema. Eles não se compensam com outros acertos: quem não consegue terminar a tarefa não é ajudado pela nota do resto.', 'One of the essential steps has a problem. Other right answers don\'t offset it: someone who can\'t finish the task isn\'t helped by the score on the rest.')), avisoNovas(novas),
       h('ul', { class: 'rubrica' }, Object.keys(D).map(dim => { const ds = P.decisoes.map((d, k) => [d, k]).filter(([d]) => d.dimensao === dim); return h('li', {}, h('span', {}, D[dim]), h('b', {}, `${ds.reduce((s, [d, k]) => s + pts(d, k), 0)}/${ds.reduce((s, [d]) => s + max(d), 0)}`)); })),
       h('ol', { class: 'parecer' }, P.decisoes.map((d, k) => { const p = pts(d, k), m = max(d); return h('li', { class: p === m ? 'cheio' : 'parcial' }, h('p', { class: 'par-tit' }, h('b', {}, tx(d.tema)), h('span', {}, `${p === m ? '✓ ' : ''}${p}/${m}`)), rico(d.lab ? (p === m ? d.porque_ok : d.porque_nao) : d.opcoes[escolhas[k]].porque)); })));

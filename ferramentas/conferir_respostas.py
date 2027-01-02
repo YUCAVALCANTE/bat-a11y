@@ -10,7 +10,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 MIN_POSICAO = 0.25   # cada posição recebe pelo menos 25% das certas
-MAX_MAIS_LONGA = 0.40  # a certa é a opção mais longa em no máximo 40% das perguntas
+MAX_PONTA = 0.40  # a certa é a mais longa, ou a mais curta, em no máximo 40% das perguntas
 
 
 def perguntas(c):
@@ -33,17 +33,18 @@ def _t(o, lg):
 def medir(c):
     lista = list(perguntas(c))
     pos = Counter(i for _, _, i in lista)
-    longa = {}
-    for lg in ("pt", "en"):
-        longa[lg] = sum(1 for _, ops, i in lista
-                        if _t(ops[i], lg) == max(_t(o, lg) for o in ops)
-                        and sum(_t(o, lg) == _t(ops[i], lg) for o in ops) == 1)
-    return len(lista), pos, longa
+    ponta = {}
+    for nome, f in (("longa", max), ("curta", min)):
+        for lg in ("pt", "en"):
+            ponta[nome, lg] = sum(1 for _, ops, i in lista
+                                  if _t(ops[i], lg) == f(_t(o, lg) for o in ops)
+                                  and sum(_t(o, lg) == _t(ops[i], lg) for o in ops) == 1)
+    return len(lista), pos, ponta
 
 
 def main():
     c = json.loads((RAIZ / "conteudo" / "jogo.json").read_text(encoding="utf-8"))
-    n, pos, longa = medir(c)
+    n, pos, ponta = medir(c)
     falhas = []
     letras = "ABCD"
     print(f"{n} perguntas de escolha única")
@@ -52,11 +53,11 @@ def main():
         print(f"  certa em {letras[k]}: {pos.get(k, 0)} ({parte:.0%})")
         if parte < MIN_POSICAO:
             falhas.append(f"poucas certas em {letras[k]} ({parte:.0%} < {MIN_POSICAO:.0%})")
-    for lg, q in longa.items():
+    for (nome, lg), q in ponta.items():
         parte = q / n
-        print(f"  certa é a mais longa ({lg}): {q} ({parte:.0%})")
-        if parte > MAX_MAIS_LONGA:
-            falhas.append(f"a certa é a mais longa em {parte:.0%} das perguntas ({lg}); limite {MAX_MAIS_LONGA:.0%}")
+        print(f"  certa é a mais {nome} ({lg}): {q} ({parte:.0%})")
+        if parte > MAX_PONTA:
+            falhas.append(f"a certa é a mais {nome} em {parte:.0%} das perguntas ({lg}); limite {MAX_PONTA:.0%}")
     if falhas:
         print("FALHOU:\n  " + "\n  ".join(falhas))
         sys.exit(1)

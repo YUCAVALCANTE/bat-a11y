@@ -9,8 +9,8 @@ PROJETO = {
  "titulo": L("A gruta aberta", "The open cave"),
  "cenario": L("A Feira da Gruta vai reabrir com um serviço inteiro na internet: achar uma banca, reservar uma cesta e pagar. Ele foi feito às pressas. Dá para terminar a tarefa, ou só para entrar? Desta vez, quem responde é você.",
               "The Cave Market is reopening with a full online service: find a stall, reserve a basket and pay. It was built in a hurry. Can you finish the task, or just get in? This time, you're the one who answers."),
- "como": L("São dez passos, sem dicas e sem correção na hora.\n- **Três tarefas essenciais**: achar a banca, reservar a cesta e pagar.\n- Nas páginas, use as quatro passagens antes de registrar.\n- No meio do caminho, entra um componente de outra empresa.\n- Para aprovar: 75 de 100, e a reserva e o pagamento funcionando. Eles não se compensam com o resto.\nDepois do parecer, dá para refazer só os passos que voltaram.",
-           "There are ten steps, with no hints and no instant feedback.\n- **Three essential tasks**: find the stall, reserve the basket and pay.\n- On the pages, use the four passages before you record.\n- Midway, a component from another company comes in.\n- To pass: 75 out of 100, with reserving and paying working. The rest can't make up for them.\nAfter the verdict, you can redo just the steps that came back."),
+ "como": L("São dez passos, sem dicas e sem correção na hora.\n- **Três tarefas essenciais**: achar a banca, reservar a cesta e pagar.\n- Nas páginas, use as quatro passagens antes de registrar.\n- No meio do caminho, entra um componente de outra empresa.\n- Para aprovar: 75 de 100, e as três tarefas funcionando. Elas não se compensam com o resto.\nDepois do parecer, dá para refazer só os passos que voltaram.",
+           "There are ten steps, with no hints and no instant feedback.\n- **Three essential tasks**: find the stall, reserve the basket and pay.\n- On the pages, use the four passages before you record.\n- Midway, a component from another company comes in.\n- To pass: 75 out of 100, with all three tasks working. The rest can't make up for them.\nAfter the verdict, you can redo just the steps that came back."),
  "minimo": 75,
  "decisoes": [
   decisao(L("O que avaliar", "What to evaluate"), "tarefas", L("Você tem uma tarde para avaliar a Feira antes de abrir. Como definir o que olhar?", "You have one afternoon to evaluate the Market before it opens. How do you decide what to look at?"),
@@ -64,7 +64,7 @@ input { padding: 8px; border: 1px solid #5d6b80; }
      amp(L("As bancas cabem em 320 px", "The stalls fit in 320 px"), refluxo=True),
      ve(L("A letra continua de um tamanho que se lê", "The text stays a readable size"), True, letra="body")], L("", ""), SEM, comeca="visual"), 10,
     L("Títulos, rótulo, palavra no lugar da cor, link com nome e lista que vira coluna. Dá para achar a banca das quatro formas.", "Headings, a label, words in place of colour, named links and a list that becomes a column. The stall can be found in all four ways."),
-    L("Alguma passagem ainda não acha a banca. Confira os títulos, o nome do campo, a cor sem palavra, os links iguais e a largura fixa.", "Some passage still can't find the stall. Check the headings, the field's name, the colour without words, the identical links and the fixed width.")),
+    L("Alguma passagem ainda não acha a banca. Confira os títulos, o nome do campo, a cor sem palavra, os links iguais e a largura fixa.", "Some passage still can't find the stall. Check the headings, the field's name, the colour without words, the identical links and the fixed width."), True),
   bancada(L("Tarefa 2: reservar a cesta", "Task 2: reserve the basket"), "tarefas", corrigir(L("A reserva: quem usa teclado e quem ouve precisam terminar, e saber que terminaram", "The reservation: keyboard users and listeners must finish, and know they finished"),
     """<h1>[[Reservar cesta|Reserve a basket]]</h1>
 <p>[[Tamanho|Size]]</p>
@@ -164,6 +164,8 @@ input { padding: 8px; border: 1px solid #5d6b80; }""",
   "cena": [
    ("caio", L("Comprei uma cesta. Sem mouse, de primeira. Agora falta reclamarem do frete.", "I bought a basket. No mouse, first try. Now all that's left is complaining about the shipping.")),
    ("iris", L("Ouvi “Cesta reservada para sábado”. Quatro palavras. Era só isso que eu queria.", "I heard “Basket reserved for Saturday”. That's all I ever wanted.")),
+   ("mel", L("Li a página inteira sem fechar nenhuma janela. Ainda sobrou atenção para o lanche.", "I read the whole page without closing a single pop-up. I even had attention left for a snack.")),
+   ("lume", L("Medi as cores antes de me apaixonar. Ficou bonito, e no sol ainda dá para ler.", "I measured the colours before falling in love. It looks lovely, and you can still read it in the sun.")),
    ("bat", L("A porta está aberta. Ela fecha sozinha se ninguém olhar. Volte sempre, e traga gente para testar.", "The door is open. It closes by itself if no one's looking. Come back often, and bring people to test."))]},
 }
 for d in PROJETO["pagina"]["cena"]: assert d[0] in QUEM

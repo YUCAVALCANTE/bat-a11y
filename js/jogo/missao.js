@@ -17,7 +17,26 @@ const FALAS_OK = [
   () => L('Isso. E você sabe dizer por quê, que é a parte que conta.', 'That\'s it. And you can say why, which is the part that counts.'),
   () => L('Boa! Uma barreira a menos no caminho.', 'Nice! One barrier fewer on the way.'),
   () => L('Agora dá para terminar, e não só para entrar.', 'Now you can finish, not just get in.'),
+  () => L('Uma passagem a mais aberta. Quem vem atrás agradece.', 'One more passage open. Whoever comes next will be glad.'),
+  () => L('Consertou a página, e não a pessoa. É assim.', 'You fixed the page, not the person. That\'s the way.'),
+  () => L('Ouviu o silêncio que tinha ali? Agora tem resposta.', 'Did you hear the silence that was there? Now there\'s an answer.'),
+  () => L('Certo. Guarde o motivo: a próxima página vai ter outra cara.', 'Right. Keep the reason: the next page will look different.'),
+  () => L('O Caio ia chegar ao fim dessa sem reclamar. Quase.', 'Caio would get through this one without complaining. Almost.'),
+  () => L('A Íris levantou as orelhas. Bom sinal.', 'Íris pricked up her ears. Good sign.'),
+  () => L('Simples e inteiro. A gruta gosta de conserto pequeno.', 'Simple and whole. The cave likes small fixes.'),
 ];
+const FALAS_NAO = [
+  () => L('Ainda tem alguém do lado de fora. Leia o motivo e tente outro caminho.', 'Someone is still outside. Read the reason and try another way.'),
+  () => L('Bati na parede também. O motivo está logo ali.', 'I hit the wall too. The reason is right there.'),
+  () => L('Essa porta range, mas ainda não abre. Releia com calma.', 'This door creaks, but it won\'t open yet. Read it again slowly.'),
+  () => L('Errar aqui é barato. Na página de verdade, alguém perde a tarde.', 'Mistakes are cheap here. On a real page, someone loses an afternoon.'),
+];
+// quanto falta para o próximo nível, e a festa quando ele chega
+function placarFim(antes) {
+  const a = E.nivel(antes), d = E.nivel(E.estado().xp), pct = d.prox ? Math.round((E.estado().xp - d.atual) / (d.prox - d.atual) * 100) : 100;
+  return h('div', { class: `fim-nivel${d.n > a.n ? ' subiu' : ''}` }, d.n > a.n ? h('p', { class: 'fn-novo' }, L('Você subiu de nível!', 'You levelled up!')) : null, h('p', {}, h('b', {}, L(`Nível ${d.n}: `, `Level ${d.n}: `)), t(`nivelNome${d.n}`)),
+    h('progress', { class: 'fn-barra', max: 100, value: pct, 'aria-hidden': 'true' }), h('small', {}, d.prox ? L(`Faltam ${d.prox - E.estado().xp} XP para o próximo.`, `${d.prox - E.estado().xp} XP to the next one.`) : L('É o nível mais alto.', 'That\'s the top level.')));
+}
 
 export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
@@ -39,17 +58,19 @@ export function telaMissao(C, raiz, id) {
   const focarTitulo = () => { F.corpo.querySelector('h1')?.focus({ preventScroll: true }); scrollTo({ top: 0 }); };
   const mostrar = el => el.scrollIntoView({ block: 'nearest', behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth' });
 
+  const mostrarTopo = el => el.scrollIntoView({ block: 'start' });
+
   function ir(n) {
     passo = n; E.salvarPasso(id, Math.min(passo, total - 1));
     F.progresso(passo / total, { atual: passo + 1, total }); som.pagina();
     const p = passos[passo];
     F.pedirConfirmacao(p !== 'abertura');
-    if (palavras) palavras.open = p === 'abertura' || largo();
+    if (palavras) palavras.open = largo();
     if (p === 'abertura') abertura(); else if (p === 'transf') exercicio(mi.transf, true); else if (p === 'regra') regra(); else exercicio(mi.etapas[p], false, p);
   }
 
   function abertura() {
-    limpar(F.corpo).append(h('div', { class: 'cena-topo' }, cena(mundo.numero, 'pronto')), kicker(L(`missão ${mundo.missoes.indexOf(id) + 1}`, `mission ${mundo.missoes.indexOf(id) + 1}`)), h('h1', { tabindex: '-1' }, tx(mi.titulo)),
+    limpar(F.corpo).append(h('div', { class: 'cena-topo' }, cena(mundo.numero, mundo.missoes.every(m => E.estado().missoes[m]?.concluida) ? 'pronto' : 'traco')), kicker(L(`missão ${mundo.missoes.indexOf(id) + 1}`, `mission ${mundo.missoes.indexOf(id) + 1}`)), h('h1', { tabindex: '-1' }, tx(mi.titulo)),
       fala(mi.quem, rico(mi.abertura)), mi.aparte ? fala(mi.aparte.quem, rico(mi.aparte.texto)) : null,
       h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), ricoBlocos(mi.ideia)));
     dizer(retomou ? t('retomando') : L('Leia o caso com calma. Quando quiser, comece.', 'Read the case at your own pace. Start when you like.'));
@@ -60,7 +81,7 @@ export function telaMissao(C, raiz, id) {
   function exercicio(ex, transf, indice) {
     const gaveta = `${id}.${transf ? 'T' : indice}`, x = montarExercicio(['corrigir', 'escrever'].includes(ex.tipo) ? { ...ex, rascunho: { ler: () => lerRascunho(gaveta), guardar: v => guardarRascunho(gaveta, v) } } : ex), lab = ex.tipo === 'corrigir';
     const retorno = h('div', { class: 'retorno', hidden: true });
-    let pista = 0, pedidas = 0, demo = false, resolvido = false, certeza = null;
+    let pista = 0, pedidas = 0, erros = 0, demo = false, resolvido = false, certeza = null;
     const n = ex.pistas.length;
     const certezaEl = lab ? null : h('fieldset', { class: 'certeza', hidden: true }, h('legend', {}, t('certeza')),
       [1, 2, 3].map(k => { const i = `cz-${k}`; return h('label', { for: i, class: 'cz' }, h('input', { type: 'radio', name: 'certeza', id: i, value: String(k), class: 'visualmente-oculto', onchange: () => { certeza = k; } }), h('span', {}, t(`certeza${k}`))); }));
@@ -105,21 +126,21 @@ export function telaMissao(C, raiz, id) {
         resolvido = true; x.travar(); if (['corrigir', 'escrever'].includes(ex.tipo)) guardarRascunho(gaveta, null);
         if (certezaEl) { if (certeza) certezaEl.querySelectorAll('input').forEach(i => { i.disabled = true; }); else certezaEl.hidden = true; }
         const primeira = transf ? !reg.transf : !reg.etapas[indice];
-        E.registrarEtapa(id, indice, { pista: pedidas, demo, transf });
+        E.registrarEtapa(id, indice, { pista: pedidas, demo, transf, erros });
         if (primeira) { const g = (transf ? XP_TRANSF : XP_ETAPA) / (demo ? 2 : 1); xpGanho += g; E.ganharXp(g); }
         retorno.className = 'retorno ok';
-        limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('certo')), certeza === 3 ? h('p', { class: 'calibra' }, t('calibrou')) : null, r.porque ? rico(r.porque) : null, ricoBlocos(ex.explica));
-        dizer(FALAS_OK[((Number(indice) || 0) + (transf ? 2 : 0)) % 3]()); reagir('feliz'); som.certo();
+        limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('certo')), certeza === 3 ? h('p', { class: 'calibra' }, t('calibrou')) : null, r.passagens ? h('p', { class: 'vitoria' }, r.passagens.map(x => h('span', {}, `${x} `, h('b', { 'aria-hidden': 'true' }, '✓'))), h('button', { type: 'button', class: 'btn vazado', onclick: () => mostrarTopo(r.ver) }, L('Ver a página consertada', 'See the fixed page'))) : null, r.porque ? rico(r.porque) : null, ricoBlocos(ex.explica));
+        dizer(FALAS_OK[(C.ordem.indexOf(id) * 3 + (transf ? 2 : Number(indice) || 0)) % FALAS_OK.length]()); reagir('feliz'); som.certo();
         limpar(F.botoes).append(botao(t('seguir'), 'tinta', () => ir(passo + 1)));
         F.botoes.querySelector('button').focus({ preventScroll: true });
       } else {
-        E.registrarErro(id, r.detalhe || '');
+        erros++; E.registrarErro(id, r.detalhe || '');
         retorno.className = 'retorno nao';
         const dar = pista === 0 && !['corrigir', 'escrever'].includes(ex.tipo); // nessas duas, a lista do que falta já é a dica
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.quase ? t('quase') : t('ainda')), certeza === 3 ? h('p', { class: 'calibra' }, t('surpresa')) : null,
           r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null, dar ? dica(0) : null);
         if (dar) { pista = 1; bDica.textContent = rotDica(); }
-        dizer(L('Ainda tem alguém do lado de fora. Leia o motivo e tente outro caminho.', 'Someone is still outside. Read the reason and try another way.')); reagir('preocupa'); som.erro();
+        dizer(FALAS_NAO[(C.ordem.indexOf(id) + erros - 1) % FALAS_NAO.length]()); reagir('preocupa'); som.erro();
       }
       mostrar(retorno); anunciar(retorno.textContent);
     }
@@ -134,7 +155,7 @@ export function telaMissao(C, raiz, id) {
 
   function concluir() {
     const primeira = !E.estado().missoes[id]?.concluida;
-    E.concluirMissao(id); F.pedirConfirmacao(false);
+    const xpAntes = E.estado().xp - xpGanho; E.concluirMissao(id); F.pedirConfirmacao(false);
     const d = dominio(C, id), bonus = primeira ? [d === 3 && [BONUS.marca, L('marca máxima', 'top mark')], mi.desafio && [BONUS.desafio, L('desafio', 'challenge')]].filter(Boolean) : [];
     if (primeira) { const g = XP_MISSAO + bonus.reduce((s, [v]) => s + v, 0); xpGanho += g; E.ganharXp(g); }
     ev('licao_fim', { licao: id });
@@ -146,8 +167,8 @@ export function telaMissao(C, raiz, id) {
     const quem = mi.quem === 'bat' ? ['iris', 'caio', 'mel', 'lume'][mundo.numero % 4] : mi.quem;
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('figure', { class: 'fim-cena', 'aria-hidden': 'true' }, cena(mundo.numero, pronto ? 'pronto' : 'traco'), bicho(quem, 'fim-bicho'), h('span', { class: 'pingos' }, [...'abcdef'].map(() => h('i')))),
-      kicker(), h('h1', { tabindex: '-1' }, pronto ? L(`${nomeMundo(mundo.numero)}: aberto!`, `${nomeMundo(mundo.numero)}: open!`) : t('fimTitulo')),
-      h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.'), bonus.map(([v, r]) => h('small', {}, L(` ${r}: +${v}`, ` ${r}: +${v}`)))), avisoNovas(novas),
+      kicker(), h('h1', { tabindex: '-1' }, pronto ? L(`Porta aberta: ${nomeMundo(mundo.numero)}!`, `Door open: ${nomeMundo(mundo.numero)}!`) : t('fimTitulo')),
+      h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.'), bonus.map(([v, r]) => h('small', {}, L(` ${r}: +${v}`, ` ${r}: +${v}`)))), avisoNovas(novas), placarFim(xpAntes),
       h('p', {}, pronto ? L('As três missões estão feitas. A porta desta sala abriu, e agora abre para todo mundo.', 'All three missions are done. This room\'s door is open, and now it opens for everyone.') : L(`${falta === 1 ? 'Falta uma missão' : `Faltam ${falta} missões`} para abrir esta sala de vez. Por enquanto, a porta está só encostada.`, `${falta} more mission${falta > 1 ? 's' : ''} until this room is fully open. For now the door is only ajar.`)),
       h('div', { class: `marca-missao d${d}` }, h('b', {}, t('fimNivel', { n: t(`nivel${d}`) })), h('p', {}, t(`nivelExp${d}`)))));
     if (palavras) palavras.open = false;

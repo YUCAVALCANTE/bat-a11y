@@ -90,7 +90,7 @@ export function telaRevisao(C, raiz) {
     som.fim();
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('revisao')), h('h1', { tabindex: '-1' }, L('Revisão feita', 'Review done')),
       h('p', { class: 'fim-xp' }, L(`${acertos} de ${fila.length} de primeira`, `${acertos} of ${fila.length} on the first try`)),
-      h('p', { class: 'small' }, L('As que você errou voltam amanhã; as certas, daqui a mais tempo.', 'The ones you missed come back tomorrow; the right ones, later on.')));
+      h('p', { class: 'small' }, treino ? L('Treino livre não muda a agenda da revisão do dia.', 'Free practice doesn\'t change the daily review schedule.') : L('As que você errou voltam amanhã; as certas, daqui a mais tempo.', 'The ones you missed come back tomorrow; the right ones, later on.')));
     vivo.reagir('feliz');
     dizer(L('O que a gente relê fica por perto na hora de procurar.', 'What you reread stays close when you need to find it.'));
     limpar(F.botoes).append(h('a', { class: 'btn tinta', href: '#/' }, t('paraEstante')));
