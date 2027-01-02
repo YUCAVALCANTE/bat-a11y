@@ -20,7 +20,7 @@ LOJA_AC = {"finalizar": "avisar('aviso', '[[Compra feita. Número 27.|Order plac
 
 M.append(missao("m01a", L("O botão que não existia", "The button that didn't exist"), "caio",
     L("A loja da gruta tem um botão lindo de finalizar compra. Com o mouse, funciona. Eu uso o teclado, porque minhas patas tremem. Apertei Tab até cansar e nunca cheguei nele. A Íris, que ouve a página, nem ficou sabendo que era um botão.",
-      "The cave shop has a lovely checkout button. With a mouse, it works. I use the keyboard, because my paws shake. I pressed Tab until I got bored and never reached it. Íris, who listens to the page, never even learned it was a button."),
+      "The cave shop has a lovely checkout button. With a mouse, it works. I use the keyboard, because my paws shake. I pressed Tab until I was worn out and never reached it. Íris, who listens to the page, never even learned it was a button."),
     L("**Acessibilidade digital** (a11y, para encurtar) é fazer uma página que as pessoas conseguem usar até o fim, cada uma do seu jeito. Aqui você percorre a mesma página em quatro **passagens**:\n- **Visual**: como aparece na tela.\n- **Teclado**: só com Tab, Enter e Espaço.\n- **Leitura**: o que um leitor de tela encontra.\n- **Ampliada**: com zoom de 400%.\nA pergunta é sempre a mesma: dá para terminar a tarefa?",
       "**Digital accessibility** (a11y for short) means building a page people can use all the way through, each in their own way. Here you walk the same page through four **passages**:\n- **Visual**: as it shows on screen.\n- **Keyboard**: only Tab, Enter and Space.\n- **Reading**: what a screen reader finds.\n- **Zoomed in**: at 400% zoom.\nThe question is always the same: can you finish the task?"),
     [termo(L("Barreira", "Barrier"), L("Algo na página que impede alguém de terminar a tarefa.", "Something on the page that stops someone from finishing the task.")),
@@ -52,7 +52,7 @@ M.append(missao("m01a", L("O botão que não existia", "The button that didn't e
         [(L("Trocar o campo por outro elemento, como fizemos com o botão", "Swap the field for another element, as we did with the button"), False, L("O campo já é um `<input>` com rótulo. O que falta é informação.", "The field is already a labelled `<input>`. What's missing is information.")),
          (L("Escrever o erro em texto e ligar esse texto ao campo", "Write the error as text and tie that text to the field"), True, None),
          (L("Deixar a borda mais grossa e de um vermelho mais forte", "Make the border thicker and a stronger red"), False, L("Quem ouve a página continua sem saber, e quem vê só sabe que algo está errado, não o quê.", "Someone listening still doesn't know, and someone looking knows something is wrong, but not what."))],
-        L("A cor pode ajudar, mas não pode ser o único sinal. “Número do cartão incompleto: faltam 2 dígitos”, ligado ao campo, serve para quem vê, para quem ouve e para quem está cansado.", "Color can help, but it can't be the only signal. “Card number incomplete: 2 digits missing”, tied to the field, works for people who see, people who listen and people who are tired."),
+        L("A cor pode ajudar, mas não pode ser o único sinal. “Número do cartão incompleto: faltam 2 dígitos”, ligado ao campo, serve para quem vê, para quem ouve e para quem está cansado.", "Colour can help, but it can't be the only signal. “Card number incomplete: 2 digits missing”, tied to the field, works for people who see, people who listen and people who are tired."),
         [L("Percorra na Leitura: o que se ouve ao chegar no campo?", "Walk it in Reading: what do you hear on reaching the field?"), L("A barreira agora não é o elemento. É o que ninguém disse.", "This time the barrier isn't the element. It's what nobody said.")],
         contexto=pagina("""<h1>[[Pagamento|Payment]]</h1>
 <label for="cartao">[[Número do cartão|Card number]]</label><br>
@@ -201,7 +201,7 @@ M.append(missao("m02a", L("Parece título, mas é caixa", "Looks like a heading,
     L("O nível do título vem da hierarquia. O tamanho vem do CSS.", "Heading level comes from hierarchy. Size comes from CSS."),
     [escolha(L("Qual sequência de títulos está certa?", "Which sequence of headings is right?"),
         [o("h1, h2, h3, h2", "h1, h2, h3, h2"), o("h1, h3, h3, h2, h4", "h1, h3, h3, h2, h4", "De 1 para 3 falta um nível.", "From 1 to 3 a level is missing."), o("h2, h1, h2, h3, h1", "h2, h1, h2, h3, h1", "Há dois títulos principais, e o primeiro chega depois de um h2.", "There are two main headings, and the first one comes after an h2.")],
-        L("Para baixo, um nível por vez. Para cima, pode voltar quantos precisar.", "Going down, one level at a time. Going up, as many as you need."),
+        L("Para baixo, um nível por vez. Para cima, pode voltar quantos precisar. A WCAG não reprova uma página só por pular um nível, mas quem ouve perde o fio.", "Going down, one level at a time. Going up, as many as you need. WCAG doesn't fail a page just for skipping a level, but listeners lose the thread."),
         dicas("Desça um degrau por vez.", "Go down one step at a time.", "Subir vários de uma vez pode.", "Going up several at once is fine."))]))
 
 PORTAL = """<div class="topo">[[Prefeitura da Gruta|Cave Town Hall]]</div>

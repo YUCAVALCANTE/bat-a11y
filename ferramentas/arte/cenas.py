@@ -13,7 +13,7 @@ QUEM = [None, 'caio', 'iris', 'lume', 'caio', 'iris', 'mel', 'bat', 'caio', 'mel
 BOCA = lambda m, s_=0: F([(x+math.sin(i*2.1+s_)*6, y+math.cos(i*1.7+s_)*6) for i, (x, y) in enumerate([(m, 90), (m+50, m+6), (200, m), (380, m-4+6), (540, m+4), (620-m, 80), (620-m-4, 220), (620-m, 350), (540, 420-m), (330, 420-m+4), (120, 420-m), (m+4, 350), (m-4, 220)])], '#000')
 def cena(a):
     n, estado = a; ato = (n-1)//3+1; par, chao, aro, aro2 = PAREDE[ato]; fm, cor, des = PORTAS[n]
-    R = Relevo(620, 420, NOITE, 1.5, seed=n, alfa=True)
+    R = Relevo(620, 420, NOITE, 1.5, vb=(-16, -11, 652, 442), seed=n, alfa=True)
     for m, k in ((8, NOITE2 if ato != 2 else '#4d658f'), (20, aro2), (32, aro), (44, par)): R.camada(BOCA(m, n*.7), k, 7)
     d_ = BOCA(44, n*.7); eco(d_, ato, R)
     pol = f'<clipPath id="c"><path d="{d_.split(chr(34))[1]}"/></clipPath>'; R.camada(pol+f'<g clip-path="url(#c)">{F([(-20,322),(150,316),(330,322),(480,315),(660,322),(660,460,1),(-20,460,1)], "#000")}</g>', chao, 3)
@@ -29,7 +29,7 @@ def cena(a):
         elif q == 'lume': mariposa(R, 250, 286, .42)
         else: morcega(R, 226, 272, .27)
     c, al = R.fim()
-    if estado == 'tracejado': l = c.mean(2, keepdims=True); c = (c*.45+l*.55)*np.array([.50, .58, .74], np.float32)+.02
+    if estado == 'tracejado': l = c.mean(2, keepdims=True); c = (c*1.05-l*.05)*np.array([.66, .62, .62], np.float32)+.02
     grava(c, str(IMG/f'cena-{n:02d}-{estado}.webp'), al, 82)
 if __name__ == '__main__':
     ns = [int(x) for x in sys.argv[1:]] or range(1, 13)

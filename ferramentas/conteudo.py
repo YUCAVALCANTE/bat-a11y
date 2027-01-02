@@ -121,7 +121,7 @@ ATOS = [
 MUNDOS = [
     (1, "Echo", L("Pessoas, barreiras e tecnologias assistivas", "People, barriers and assistive technology")),
     (2, "Folds", L("HTML semântico, títulos, regiões e ordem de leitura", "Semantic HTML, headings, regions and reading order")),
-    (3, "Ink", L("Contraste, cor, espaçamento e zoom de 400%", "Contrast, color, spacing and 400% zoom")),
+    (3, "Ink", L("Contraste, cor, espaçamento e zoom de 400%", "Contrast, colour, spacing and 400% zoom")),
     (4, "Handrail", L("Teclado, foco visível, alvos e arrastar", "Keyboard, visible focus, targets and dragging")),
     (5, "Tags", L("Texto alternativo e nome de ícones, links e gráficos", "Alt text and names for icons, links and charts")),
     (6, "Counter", L("Formulários: rótulo, erro, tempo e login", "Forms: labels, errors, time and login")),

@@ -64,8 +64,8 @@ export function telaMissao(C, raiz, id) {
     const n = ex.pistas.length;
     const certezaEl = lab ? null : h('fieldset', { class: 'certeza', hidden: true }, h('legend', {}, t('certeza')),
       [1, 2, 3].map(k => { const i = `cz-${k}`; return h('label', { for: i, class: 'cz' }, h('input', { type: 'radio', name: 'certeza', id: i, value: String(k), class: 'visualmente-oculto', onchange: () => { certeza = k; } }), h('span', {}, t(`certeza${k}`))); }));
-    limpar(F.corpo).append(kicker(transf ? t('casoNovo') : null), rico(ex.enunciado, 'h1', { tabindex: '-1' }), transf ? h('p', { class: 'sub' }, t('casoNovoTx')) : null,
-      ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null, (ex.contexto || []).map(contexto), x.el,
+    limpar(F.corpo).append(ex.tipo === 'numero' ? h('div', { class: 'conta-cena' }, cena(mundo.numero, 'traco')) : h('span', { hidden: true }), kicker(transf ? t('casoNovo') : null), rico(ex.enunciado, 'h1', { tabindex: '-1' }), transf ? h('p', { class: 'sub' }, t('casoNovoTx')) : null,
+      ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null, ...(ex.tipo === 'escrever' && (ex.contexto || []).some(c => c.tipo === 'figura') ? [h('div', { class: 'com-figura' }, h('div', {}, ex.contexto.map(contexto)), x.el)] : [...(ex.contexto || []).map(contexto), x.el]),
       certezaEl, retorno);
     // a pergunta de certeza só aparece depois que a pessoa mexe na resposta (uma coisa de cada vez)
     if (certezaEl) ['change', 'input', 'click'].forEach(e => x.el.addEventListener(e, () => { if (!resolvido) certezaEl.hidden = false; }));

@@ -43,8 +43,8 @@ const PROVAS = () => [
   { p: 'leitura', nomes: 'a[href], button, input:not([type=hidden]), select, textarea, img:not([alt=""]), [role=button], summary', t: L('Todo controle e toda imagem têm nome.', 'Every control and image has a name.') },
   { p: 'teclado', focoVisivel: true, t: L('Dá para ver onde o foco está.', 'You can see where focus is.') },
   { p: 'teclado', semTabindexPositivo: true, t: L('Ninguém fura a fila do Tab.', 'Nothing jumps the Tab queue.') },
-  { p: 'visual', contraste: 'p, li, a, h1, h2, h3, h4, label, button, td, th, span', t: L('O texto tem pelo menos 4,5 de contraste.', 'Text has at least 4.5 contrast.') },
-  { p: 'visual', alvo: 'button, input:not([type=hidden]), select', t: L('Os alvos têm pelo menos 24 por 24 pixels.', 'Targets are at least 24 by 24 pixels.') },
+  { p: 'visual', contraste: 'p, li, a, h1, h2, h3, h4, label, button, td, th, span', grande: true, t: L('O texto tem contraste de 4,5, ou de 3 se for grande.', 'Text has 4.5 contrast, or 3 if it\'s large.') },
+  { p: 'visual', alvo: 'button, input:not([type=hidden], [type=checkbox], [type=radio]), select', t: L('Botões e campos têm pelo menos 24 por 24 pixels (a norma também aceita alvo menor com espaço livre em volta).', 'Buttons and fields are at least 24 by 24 pixels (the standard also accepts smaller targets with enough space around them).') },
   { p: 'ampliada', refluxo: true, t: L('Com zoom de 400%, nada é cortado.', 'At 400% zoom, nothing is cut.') },
 ];
 // a lista que a pessoa leva
@@ -75,7 +75,7 @@ export function telaOficina(raiz) {
       const rs = conferirMetas(P, dados, await medidores()); let axe = null; limpar(res).append(h('p', {}, L('Conferindo…', 'Checking…')));
       try { axe = await passarFerramenta(dados); } catch { /* sem a ferramenta, ficam as provas do jogo */ }
       limpar(res).append(h('ul', { class: 'cr-metas' }, rs.map(r => h('li', { class: r.ok ? 'passou' : 'nao' }, h('span', { class: 'vr-m', 'aria-hidden': 'true' }, r.ok ? '✓' : '✕'), h('span', {}, h('b', {}, `${PASSAGENS[r.m.p]()}: `), tx(r.m.t), !r.ok && r.porque ? h('small', {}, r.porque) : null)))),
-        h('h3', {}, L('O que a ferramenta automática diz (axe-core)', 'What the automated tool says (axe-core)')), axe == null ? h('p', {}, L('A ferramenta não carregou agora.', 'The tool didn\'t load this time.')) : axe.length ? h('ul', {}, axe.map(x => h('li', {}, h('code', {}, x.id), ` (${x.n}): `, h('span', { lang: 'en' }, x.ajuda)))) : h('p', {}, L('Nenhuma falha detectada. Isso não quer dizer que a página é acessível: quer dizer que as falhas que sobram são as que só uma pessoa percebe.', 'No failures detected. That doesn\'t mean the page is accessible: it means what\'s left is what only a person notices.')));
+        h('h3', {}, L('O que a ferramenta automática diz (axe-core)', 'What the automated tool says (axe-core)')), axe == null ? h('p', {}, L('A ferramenta não carregou agora.', 'The tool didn\'t load this time.')) : axe.length ? h('ul', {}, axe.map(x => h('li', {}, h('code', {}, x.id), ` (${x.n}): `, h('span', { lang: 'en' }, x.ajuda)))) : h('p', {}, L('Nenhuma falha detectada. Isso não quer dizer que a página é acessível: quer dizer que as regras desta ferramenta não acharam erro. O resto, alguém precisa conferir.', 'No failures detected. That doesn\'t mean the page is accessible: it means this tool\'s rules found no error. Someone has to check the rest.')));
     } finally { b.disabled = false; }
   };
   // ---------- contraste ----------

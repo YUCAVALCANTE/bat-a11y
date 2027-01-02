@@ -14,7 +14,7 @@ def gruta():
     R.camada(F([(478,681,1),(587,681,1),(630,740),(690,830),(700,900,1),(340,900,1),(360,830),(440,740)], '#000', n=10), '#f6e6b4', .8)
     for i, (rx, ry, cor, alt) in enumerate(((388,338,'#d8a27a',7),(424,366,'#a9654d',8),(458,390,'#7b8aa6',9),(490,410,'#50658c',10))): R.camada(f'<path fill-rule="evenodd" d="{fora}{onda(540, 448, rx, ry, 20+i, .03)}"/>', cor, alt)
     for x, l, w in ((250,170,44),(332,110,32),(812,210,52),(880,150,40),(736,90,26)): R.camada(F([(x-w,30,1),(x+w,30,1),(x+w*.45,30+l*.5),(x,30+l,1),(x-w*.45,30+l*.5)], '#000'), NOITE, 8, tom=(0, 1.2, .9))
-    jabuti(R, 452, 770, .5); R.A = np.minimum(R.A, Relevo(1080, 900, '#000', 1.5)._m(f'<path d="{fora}"/><rect x="200" y="28" width="720" height="120"/>')); salva(R, 'gruta.webp', 84)
+    jabuti(R, 400, 762, .36); R.A = np.minimum(R.A, Relevo(1080, 900, '#000', 1.5)._m(f'<path d="{fora}"/><rect x="200" y="28" width="720" height="120"/>')); salva(R, 'gruta.webp', 84)
 CORES = [None, '#2b3d60', '#4a6490', '#9c4a31', '#8a9a68', NOITE]
 def salao(k):
     R = Relevo(1600, 760, CORES[k], 1, seed=k); liso = R.c.copy()
@@ -45,7 +45,7 @@ def projeto():
     for a, b, k in ((372, 232, '#50658c'), (350, 212, '#7b8aa6'), (328, 194, '#a9654d'), (306, 176, '#d8a27a'), (284, 158, CREME)): R.camada(f'<path d="{onda(380, 240, a, b, a, .025)}"/>', k, 7)
     d0 = onda(380, 240, 284, 158, 284, .025); R.seco(''.join(anel(380, 210, q, '#000', 6) for q in range(120, 420, 40)), 1, 2.4, f'<path d="{d0}"/>')
     R.camada(f'<clipPath id="p"><path d="{d0}"/></clipPath><g clip-path="url(#p)">'+F([(40,330),(240,324),(420,331),(720,324),(720,470,1),(40,470,1)], '#000')+'</g>', '#dfc58a', 3); porta(Em(R, 380, 340, 1.06), 'aberta', 'arco', TER)
-    jabuti(R, 210, 366, .5); prea(R, 560, 366, .48); morcega(R, 220, 196, .3); mariposa(R, 560, 190, .36); salva(R, 'projeto.webp', 84)
+    jabuti(R, 232, 350, .4); prea(R, 538, 350, .36); morcega(R, 220, 196, .3); mariposa(R, 560, 190, .36); salva(R, 'projeto.webp', 84)
 def recortes():
     """Papéis pequenos para placas, botões e alternativas: borda cortada à mão, miolo liso. Nove fatias de 30."""
     for nome, cor, lado in (('cru', '#efe7d6', '#bfae8a'), ('folha', '#fdf8ec', '#cdbf9f'), ('noite', NOITE, '#121c2e'), ('terra', '#8f3a22', '#5c2110'), ('ama', AMA, '#b9973f'), ('fechado', '#dfe4ea', '#a3adbd')):

@@ -89,15 +89,15 @@ function escrever(ex) {
 function orcamento(ex) {
   const cx = ex.itens.map(() => h('input', { type: 'checkbox', id: id('or'), onchange: () => somar() })), conta = h('p', { class: 'or-conta', role: 'status' });
   const total = () => ex.itens.reduce((s, it, i) => s + (cx[i].checked ? it.h : 0), 0);
-  const somar = () => { conta.textContent = L(`${numeroBR(total())} de ${ex.limite} horas usadas`, `${total()} of ${ex.limite} hours used`); conta.classList.toggle('passou-limite', total() > ex.limite); }; somar();
+  const somar = () => { conta.textContent = L(`${numeroBR(total())} de ${ex.limite} dias usados`, `${total()} of ${ex.limite} days used`); conta.classList.toggle('passou-limite', total() > ex.limite); }; somar();
   return {
-    el: h('div', { class: 'orcamento' }, h('ul', { class: 'or-lista' }, ex.itens.map((it, i) => h('li', {}, cx[i], h('label', { for: cx[i].id }, rico(it.t, 'span'), h('small', {}, tx(it.efeito))), h('b', { class: 'or-h' }, `${it.h} h`)))), conta), focar: () => cx[0],
+    el: h('div', { class: 'orcamento' }, h('ul', { class: 'or-lista' }, ex.itens.map((it, i) => h('li', {}, cx[i], h('label', { for: cx[i].id }, rico(it.t, 'span'), h('small', {}, tx(it.efeito))), h('b', { class: 'or-h' }, `${it.h} ${it.h === 1 ? L('dia', 'day') : L('dias', 'days')}`)))), conta), focar: () => cx[0],
     conferir() {
       if (!total()) return { vazio: L('Escolha pelo menos um conserto.', 'Choose at least one fix.') };
-      if (total() > ex.limite) return { ok: false, msg: L(`Passou ${numeroBR(total() - ex.limite)} horas do que existe.`, `That's ${total() - ex.limite} hours over what you have.`), detalhe: 'limite' };
+      if (total() > ex.limite) return { ok: false, msg: L(`Passou ${numeroBR(total() - ex.limite)} ${total() - ex.limite === 1 ? 'dia' : 'dias'} do que existe.`, `That's ${total() - ex.limite} ${total() - ex.limite === 1 ? 'day' : 'days'} over what you have.`), detalhe: 'limite' };
       const falta = ex.itens.filter((it, i) => it.certa && !cx[i].checked), sobra = ex.itens.filter((it, i) => !it.certa && cx[i].checked);
       if (!falta.length && !sobra.length) return { ok: true };
-      return { ok: false, quase: falta.length + sobra.length <= 1, porque: (falta[0] || sobra[0]).porque, msg: falta.length ? L('Cabe no prazo, mas alguém ainda não termina a tarefa.', 'It fits the schedule, but someone still can\'t finish the task.') : L('As tarefas funcionam, mas há horas gastas no que não impede ninguém.', 'The tasks work, but hours went to something that blocks no one.'), detalhe: `orc ${falta.length} ${sobra.length}` };
+      return { ok: false, quase: falta.length + sobra.length <= 1, porque: (falta[0] || sobra[0]).porque, msg: falta.length ? L('Cabe no prazo, mas alguém ainda não termina a tarefa.', 'It fits the schedule, but someone still can\'t finish the task.') : L('As tarefas funcionam, mas há dias gastos no que não impede ninguém.', 'The tasks work, but days went to something that blocks no one.'), detalhe: `orc ${falta.length} ${sobra.length}` };
     },
     travar() { cx.forEach(c => { c.disabled = true; }); },
   };
