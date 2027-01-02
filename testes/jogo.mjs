@@ -92,7 +92,8 @@ ok(await p.locator('.of-res .cr-metas li.nao').count() >= 4, 'uma página com ba
 await p.locator('.of-lista-v input').first().check();
 { const [d] = await Promise.all([p.waitForEvent('download'), p.locator('.of-exportar').click()]); ok(/^lista-de-acessibilidade\.md$/.test(d.suggestedFilename()), 'baixa a lista em Markdown'); }
 await p.locator('#oc-a1').selectOption('lua'); await p.locator('#of-desc').fill('A lua no alto e a Bat voando.'); ok(await p.locator('.of-cena').getAttribute('aria-label') === 'A lua no alto e a Bat voando.', 'a descrição escrita vira o nome da cena');
-{ const [d] = await Promise.all([p.waitForEvent('download'), p.locator('.of-cena-b').click()]); ok(/\.png$/.test(d.suggestedFilename()), 'baixa a cena em PNG'); }
+// a cena e a descrição baixam juntas e podem chegar em qualquer ordem
+{ const chega = fim => p.waitForEvent('download', d => d.suggestedFilename().endsWith(fim)).then(() => true, () => false); const [png, txt] = await Promise.all([chega('.png'), chega('.txt'), p.locator('.of-cena-b').click()]); ok(png, 'baixa a cena em PNG'); ok(txt, 'baixa a descrição junto com a cena'); }
 await p.reload(); ok(/<h3>Oi/.test(await p.locator('.oficina .ed-area').first().inputValue()) && await p.locator('#of-desc').inputValue() === 'A lua no alto e a Bat voando.', 'a oficina guarda o que a pessoa fez');
 for (const r of ['morcego', 'leitores', 'fontes']) { await p.goto(`${BASE}#/${r}`); await p.locator('.papel h1').waitFor(); ok(await p.locator('.papel a[href^="https://"]').count() >= 2, `${r}: página com fontes`); }
 
